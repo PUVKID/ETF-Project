@@ -195,3 +195,9 @@ This software project has no paper or manuscript. Unit, display, and API-boundar
 Revision 6 contains the approved web assets, theme generator, palette, licenses, and Rust source. Runtime no longer needs the revision 7 directory. Engine code, private data, models, and configuration are preserved. Existing UI and Rust checks are reused; integration checks cover served asset bytes, the default launcher, and the active worker. No speed, forecasting, or return improvement is claimed.
 
 [Current usage (Korean source)](../6차/사용%20안내.md) · [Integration comparison](../6차/docs/화면%20통합%20비교.md)
+
+## Revision 8: loss attribution and prospective paper comparison
+
+The operating engine remains revision 6 on port 8879. Revision 8 reads the existing private paper account and creates four separate portfolios with identical starting holdings, cash and FX: daily model rebalance, a 5% / USD25 change filter, weekly model rebalance and unchanged holdings. The monitor records net return, excess return over holding and maximum observed drawdown. Each trade assumes existing fees and adverse 5bp pricing. It never submits brokerage orders or automatically adopts a winning strategy. Future outperformance is unproven; it runs only while the PC process is active and does not backfill executions during downtime.
+
+[Revision 8 source and Korean documentation](../8차/) · [Full public diff](../8차/docs/8차%20전체%20비교.md)
