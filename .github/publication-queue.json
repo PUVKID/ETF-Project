@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "PUVKID/ETF-Project",
+  "entries": [
+    {
+      "id": "etf8-resume-boundary",
+      "date": "2026-12-03",
+      "not_before": "2026-12-03T09:00:00+09:00",
+      "payload_commit": "c222f56cad4e800de4f9a9c4bda8f9dafac7cd14",
+      "payload_sha256": "352463bbda1c50e935ad7971a32ce8edd424efbebad65c3cc3def2b0e900ec12"
+    }
+  ]
+}
