@@ -198,6 +198,18 @@ Revision 6 contains the approved web assets, theme generator, palette, licenses,
 
 ## Revision 8: loss attribution and prospective paper comparison
 
-The operating engine remains revision 6 on port 8879. Revision 8 reads the existing private paper account and creates four separate portfolios with identical starting holdings, cash and FX: daily model rebalance, a 5% / USD25 change filter, weekly model rebalance and unchanged holdings. The monitor records net return, excess return over holding and maximum observed drawdown. Each trade assumes existing fees and adverse 5bp pricing. It never submits brokerage orders or automatically adopts a winning strategy. Future outperformance is unproven; it runs only while the PC process is active and does not backfill executions during downtime.
+The operating engine remains revision 6 on port 8879. Revision 8 reads the existing private paper account and creates four separate portfolios with identical starting holdings, cash and FX: daily model rebalance, a 5% / USD25 change filter, weekly model rebalance and unchanged holdings. The monitor records net return, excess return over holding and maximum observed drawdown. Each trade assumes existing fees and adverse 5bp pricing. It never submits brokerage orders or automatically adopts a winning strategy. Future outperformance is unproven; it runs only while the PC process is active and requires bars starting after activation following a new process, legacy restoration, STOP release or an observation gap greater than 90 seconds. Shorter gaps are treated as continuous observation.
 
 [Revision 8 source and Korean documentation](../8차/) · [Full public diff](../8차/docs/8차%20전체%20비교.md)
+
+
+## Resume boundary · 재개 경계
+
+| Trigger | Execution boundary |
+|---|---|
+| New observer process or legacy state | Use only bars starting at or after activation |
+| Releasing STOP | Require a new bar after reactivation |
+| Observation gap greater than 90 seconds | Reset the activation boundary; do not fill during the gap |
+| Regular polling within 90 seconds | Preserve normal slippage and one-time fills |
+
+The original pending-order timestamp and 96-hour expiry remain unchanged. Short gaps up to 90 seconds are treated as continuous observation; detection of every brief OS sleep is not guaranteed. No live account, collection or training is run by this repair.

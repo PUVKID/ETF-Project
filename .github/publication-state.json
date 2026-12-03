@@ -1,0 +1,11 @@
+{
+  "published": {
+    "etf8-resume-boundary": {
+      "published_at": "2026-12-03T08:25:42.270392+00:00",
+      "allocated_date": "2026-12-03",
+      "payload_commit": "c222f56cad4e800de4f9a9c4bda8f9dafac7cd14",
+      "files": 14,
+      "source_parent": "81d44bfeade18753492f876d440535e777e791f8"
+    }
+  }
+}

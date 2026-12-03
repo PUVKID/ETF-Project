@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import uuid
 
 ROOT=Path(__file__).resolve().parent
 PROJECT=ROOT.parent
@@ -31,6 +32,9 @@ RULES={
     'hold':{'name':'시작 시점 보유 유지','hold':True},
 }
 SLIPPAGE=0.0005
+MONITOR_SESSION=uuid.uuid4().hex
+# 30초 감시의 세 주기를 넘는 공백은 새 관측 활성화로 취급합니다.
+MAX_OBSERVATION_GAP_SECONDS=90
 
 def read(path):
     raw=path.read_bytes()
@@ -114,7 +118,7 @@ def seed(account, market, current, snapshot=None, fx=None):
     base.pop('fx_receipt',None)
     base['peak_value_krw']=capital;base['max_drawdown']=0.0
     base['equity_observations']=[{'observed_at':current,'value_krw':capital}]
-    return {'schema_version':1,'started_at':current,'initial_capital_krw':capital,'rules':deepcopy(RULES),'slippage_per_side':SLIPPAGE,'accounts':{k:deepcopy(base) for k in RULES},'weeks':{},'source_account_created_at':account['created_at'],'last_inputs':{},'last_error':None}
+    return {'schema_version':1,'monitor_session':MONITOR_SESSION,'execution_active_after':current,'paused_with_main':False,'started_at':current,'initial_capital_krw':capital,'rules':deepcopy(RULES),'slippage_per_side':SLIPPAGE,'accounts':{k:deepcopy(base) for k in RULES},'weeks':{},'source_account_created_at':account['created_at'],'last_inputs':{},'last_error':None}
 
 def filtered_queue(account, signal, prices, rule, current=None):
     before=len(account['orders'])
@@ -130,10 +134,32 @@ def filtered_queue(account, signal, prices, rule, current=None):
         if notional < rule.get('minimum_usd',0) or (wealth>0 and notional/wealth < rule.get('band',0)):
             order.update(status='cancelled',cancel_reason='고정한 변경 비중·금액 기준 미달',cancelled_at=signal['created_at'])
 
+def quote_after_activation(quote, active_after):
+    try:
+        start=datetime.fromisoformat(quote['bar_start'])
+        return start.tzinfo is not None and start>=active_after
+    except (KeyError,ValueError,TypeError,OverflowError):
+        return False
+
+
 def advance(state, signal, market, snapshot, fx, current, stopped=False):
     series=market['series'];prices={s:rows[-1]['raw_close'] for s,rows in series.items()}
     marks=valuation_marks(market,snapshot,current)
     if not math.isfinite(float(fx['rate'])) or fx['rate']<=0 or fx['as_of']>current[:10]:raise ValueError('유효하지 않은 환율')
+    moment=datetime.fromisoformat(current)
+    previous=datetime.fromisoformat(state.get('updated_at',state['started_at']))
+    if moment.tzinfo is None or previous.tzinfo is None or moment<previous:
+        raise ValueError('관측 시각은 시간대를 포함하고 뒤로 이동하지 않아야 합니다')
+    reason=None
+    if state.get('monitor_session')!=MONITOR_SESSION:reason='monitor_start_or_legacy_restore'
+    elif state.get('paused_with_main',False) and not stopped:reason='main_stop_released'
+    elif (moment-previous).total_seconds()>MAX_OBSERVATION_GAP_SECONDS:reason='observation_gap_over_90_seconds'
+    if reason:
+        state['execution_active_after']=current
+        state['last_activation_reason']=reason
+    state['monitor_session']=MONITOR_SESSION
+    active_after=datetime.fromisoformat(state.get('execution_active_after',state['started_at']))
+    if active_after.tzinfo is None or active_after>moment:raise ValueError('관측 활성화 시각 오류')
     for key,account in state['accounts'].items():
         apply_corporate_actions(account,series)
         rule=state['rules'][key]
@@ -154,7 +180,8 @@ def advance(state, signal, market, snapshot, fx, current, stopped=False):
                 if rule.get('weekly'):state['weeks'][key]=week_key
         if not stopped and not rule.get('hold'):
             # 같은 무료 관측에 모든 후보 공통으로 불리한 5bp를 적용합니다.
-            quotes=deepcopy(snapshot.get('quotes',{}))
+            quotes={symbol:deepcopy(quote) for symbol,quote in snapshot.get('quotes',{}).items()
+                    if quote_after_activation(quote,active_after)}
             for order in account['orders']:
                 if order['status']=='pending' and order['symbol'] in quotes:
                     quotes[order['symbol']]['price']*=1+SLIPPAGE if order['side']=='매수' else 1-SLIPPAGE
@@ -162,6 +189,7 @@ def advance(state, signal, market, snapshot, fx, current, stopped=False):
         mark_account(account,marks,fx)
         record_drawdown(account,current)
     state['updated_at']=current
+    state['paused_with_main']=bool(stopped)
     return state
 
 def write_report(state, audit, benchmark):
@@ -170,7 +198,7 @@ def write_report(state, audit, benchmark):
         rows.append({'id':k,'name':state['rules'][k]['name'],'value_krw':a['current_balance_krw'],'return':a['current_balance_krw']/state['initial_capital_krw']-1,'max_drawdown':a['max_drawdown'],'trades':len(a['trades']),'fees_krw':a['fees_krw'],'pending':sum(o['status']=='pending' for o in a['orders'])})
     hold_return=next(r['return'] for r in rows if r['id']=='hold')
     for r in rows:r['excess_return_vs_hold']=r['return']-hold_return
-    report={'updated_at':state['updated_at'],'started_at':state['started_at'],'market_as_of':state.get('market_as_of'),'quote_as_of':state.get('quote_as_of'),'initial_capital_krw':state['initial_capital_krw'],'actual_account_audit':audit,'same_initial_hold':benchmark,'candidates':rows,'last_error':state.get('last_error'),'limitations':['원래 계좌·주문·모델·설정은 수정하지 않는 별도 모의계좌','과거 최고값으로 후보를 고르지 않은 사전 고정 규칙이며 수익 우위 미입증','모든 후보는 시작 때 같은 보유·현금·환율, 추가 납입 없음','무료 지연 1분봉·실제 기존 수수료 가정에 매수/매도 각각 불리한5bp 추가; 실제 호가차이 측정 아님','밴드·주간 방식은 기존 목표 비중과 달라질 수 있으며 손실 제한·종목별 상한의 상시 준수를 보장하지 않음','비교 계좌는 실행 중일 때만 새 관측에 반응하며 PC 종료·절전 중 체결을 소급하지 않음','향후 성과와 원래11월계좌 손익을 서로 다른 기간으로 구분','레버리지·공매도·실계좌 주문 없음, 자동 원계좌 전략 전환 없음']}
+    report={'updated_at':state['updated_at'],'started_at':state['started_at'],'market_as_of':state.get('market_as_of'),'quote_as_of':state.get('quote_as_of'),'initial_capital_krw':state['initial_capital_krw'],'actual_account_audit':audit,'same_initial_hold':benchmark,'candidates':rows,'last_error':state.get('last_error'),'limitations':['원래 계좌·주문·모델·설정은 수정하지 않는 별도 모의계좌','과거 최고값으로 후보를 고르지 않은 사전 고정 규칙이며 수익 우위 미입증','모든 후보는 시작 때 같은 보유·현금·환율, 추가 납입 없음','무료 지연 1분봉·실제 기존 수수료 가정에 매수/매도 각각 불리한5bp 추가; 실제 호가차이 측정 아님','밴드·주간 방식은 기존 목표 비중과 달라질 수 있으며 손실 제한·종목별 상한의 상시 준수를 보장하지 않음','새 프로세스·이전 상태 복원·STOP 해제·90초 초과 관측 공백 뒤에는 활성화 이후 시작된 봉만 허용하며, 90초 이하 공백은 연속 관측으로 취급','향후 성과와 원래11월계좌 손익을 서로 다른 기간으로 구분','레버리지·공매도·실계좌 주문 없음, 자동 원계좌 전략 전환 없음']}
     save_json(WORK/'현재비교_비공개.json',report)
     text='# ETF 모의전략 전진 비교\n\n'+f"상태 확인 {state['updated_at']} · 시작 {state['started_at']}\n\n"
     text+=f"일봉 기준 {report['market_as_of']} · 단기 관측 {report['quote_as_of']} · 감시 오류는 같은 폴더의 감시상태_비공개.json에서 확인합니다.\n\n"
