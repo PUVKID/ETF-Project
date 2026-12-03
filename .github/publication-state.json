@@ -6,6 +6,13 @@
       "payload_commit": "c222f56cad4e800de4f9a9c4bda8f9dafac7cd14",
       "files": 14,
       "source_parent": "81d44bfeade18753492f876d440535e777e791f8"
+    },
+    "etf9-dashboard-controls": {
+      "published_at": "2026-12-03T08:25:42.270392+00:00",
+      "allocated_date": "2026-12-03",
+      "payload_commit": "c4b8d6ad7604220a63c635ce7692bdcb7165a7be",
+      "files": 80,
+      "source_parent": "9d0a8dc21709a2af3bb0a68e31749f8dd29acf5e"
     }
   }
 }

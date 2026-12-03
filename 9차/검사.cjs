@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {Progress,duration,bytes,buttonState}=require('./web/progress.js');
+const p=new Progress();
+assert.equal(p.update({status:'training',step:0,total_steps:0},'running',0).percent,null);
+assert.equal(p.update({round:1,status:'training',step:1,total_steps:10},'running',1000).eta,null);
+p.update({round:1,status:'training',step:2,total_steps:10},'running',2000);
+let v=p.update({round:1,status:'training',step:3,total_steps:10},'running',3000);
+assert.equal(v.percent,30);assert.ok(v.eta.low>0 && v.eta.high>=v.eta.low);
+assert.equal(p.update({round:1,status:'training',step:3,total_steps:10},'paused',90000).eta,null);
+assert.equal(p.update({round:1,status:'training',step:4,total_steps:10},'running',100000).eta,null);
+assert.equal(p.update({round:1,status:'completed',step:10,total_steps:10},'running',101000).eta,null);
+assert.equal(buttonState('paused',true).pause,true);assert.equal(buttonState('paused',true).resume,false);
+assert.equal(buttonState('running',false).stop,true);
+assert.equal(bytes(1000**3),'1.0 GB');assert.equal(bytes(1024**3),'1.1 GB');assert.match(duration(172800),/일/);
+console.log('진행·ETA·일시정지·상태·단위 계약 PASS');
