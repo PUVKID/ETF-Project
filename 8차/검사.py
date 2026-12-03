@@ -27,6 +27,8 @@ class Tests(unittest.TestCase):
     def test_no_double_fill_and_slippage_applied(self):
         a,m,s,q=fixture();state=lab.seed(a,m,'2026-12-02T14:29:00+00:00');fx={'rate':1.0,'as_of':'2026-12-01'}
         lab.advance(state,s,m,{'quotes':{}},fx,'2026-12-02T14:30:00+00:00')
+        # Keep the observer active between polls while testing slippage and deduplication.
+        lab.advance(state,s,m,{'quotes':{}},fx,'2026-12-02T14:31:00+00:00')
         lab.advance(state,s,m,q,fx,'2026-12-02T14:32:10+00:00')
         self.assertEqual(len(state['accounts']['model']['trades']),1)
         trade=state['accounts']['model']['trades'][0]
