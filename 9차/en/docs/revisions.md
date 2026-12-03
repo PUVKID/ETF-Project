@@ -1,0 +1,16 @@
+# Revisions and current roles
+
+[English](../README.md) · [한국어](../../docs/REVISION_INDEX.md)
+
+| Revision | Role | Source and details |
+|---|---|---|
+| **1** | Preserved implementation and experiment history | [Files](../../../1차/) · [Details, Korean](../../../1차/docs/1차%20상세.md) |
+| **2** | Preserved implementation and experiment history | [Files](../../../2차/) · [Details, Korean](../../../2차/docs/2차%20상세.md) |
+| **3** | Preserved implementation and experiment history | [Files](../../../3차/) · [Details, Korean](../../../3차/docs/3차%20상세.md) |
+| **4** | Preserved implementation and experiment history | [Files](../../../4차/) · [Details, Korean](../../../4차/docs/4차%20상세.md) |
+| **5** | Preserved implementation and experiment history | [Files](../../../5차/) · [Details, Korean](../../../5차/docs/5차%20상세.md) |
+| **6** | Current collection, training and paper engine | [Files](../../../6차/) · [Details, Korean](../../../6차/docs/6차%20상세.md) |
+| **7** | Historical design | [Files](../../../7차/) · [Details, Korean](../../../7차/docs/차수설명.md) |
+| **8** | Separate forward comparison | [Files](../../../8차/) · [Details, Korean](../../../8차/docs/8차%20상세.md) |
+| **9** | Current dashboard and guarded controls | [Files](../../../9차/) · [Details, Korean](../../../9차/docs/9차%20상세.md) |
+| Final launcher | Opens revision 9; does not clear STOP | [Usage, Korean](../../../최종/사용%20안내.md) · [Current comparison](../../docs/9차%20전체%20비교.md) |

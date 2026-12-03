@@ -25,7 +25,19 @@
 <!-- readme-header32:end -->
 
 
-**Current status:** The active project remains revision 6. The latest Astryx dashboard from design revision 7 is integrated into revision 6/web and served directly at port 8879. The default launcher uses revision 6; port 8880 and the revision 7 proxy are historical design instructions. Running training and the server were not restarted for this UI replacement.
+## Current architecture
+
+| Responsibility | Revision | What to inspect |
+|---|---|---|
+| **Dashboard and controls** | **9 · port 8879** | Status, capacity, stages, charts and guarded controls |
+| Collection, training and paper operation | 6 | Existing workers and accepted completed weights |
+| Separate forward comparison | 8 | Fixed rules with the same starting cash and holdings |
+| Dashboard launcher | Final folder | Opening the dashboard does not start research or clear STOP |
+
+[Revision 9](../9차/en/README.md) · [Five reading levels](../9차/en/docs/reading-levels.md) · [All revisions](../9차/en/docs/revisions.md)
+
+**No live brokerage orders are connected.** A dashboard change does not establish improved returns or learning performance.
+
 
 <!-- project-levels:start -->
 <a id="읽는-수준-선택"></a>
@@ -105,7 +117,7 @@ Neither complete prevention of overfitting, automatic repair of an already overf
 
 <a name="-etf-project"></a>
 
-The revision 4–5 descriptions below record their state when they were written. Follow the revision 6 guide above for current operation.
+The revision 4–5 descriptions below record their state when they were written. For current use, read the revision 9 dashboard guide; the research engine remains revision 6 and the separate comparison remains revision 8.
 <a id="이전-4차-프로젝트-기록"></a>
 ## Earlier revision 4 project record
 
@@ -138,7 +150,9 @@ The revision 5 preparation build was configured to use the dedicated revision 1 
 | 5 | Training protection per new observation | [Folder (Korean source)](../5차) · [Details (Korean source)](../5차/docs/5차%20상세.md) · [Comparison with previous revision (Korean source)](../5차/docs/5차%20전체%20비교.md) |
 | 6 | Separating operational forecasting and training | [Folder (Korean source)](../6차) · [Details (Korean source)](../6차/docs/6차%20상세.md) · [Comparison with previous revision (Korean source)](../6차/docs/6차%20전체%20비교.md) |
 | 7 | Astryx dashboard and Rust-generated themes | [Folder (Korean source)](../7차) · [Details (Korean source)](../7차/docs/차수설명.md) · [Comparison with previous revision (Korean source)](../7차/docs/7차%20전체%20비교.md) |
-| Final | Runtime and guidance | [Folder (Korean source)](../최종) · [User guide (Korean source)](../최종/사용%20안내.md) · [Contents (Korean source)](../3차/docs/최종%20구성.md) |
+| 8 | Loss attribution and prospective comparison | [Folder](../8차/) · [Details, Korean](../8차/docs/8차%20상세.md) · [Full comparison](../8차/docs/8차%20전체%20비교.md) |
+| 9 | Current dashboard and guarded controls | [Folder](../9차/) · [English guide](../9차/en/README.md) · [Details, Korean](../9차/docs/9차%20상세.md) · [Full integration comparison](../9차/docs/중앙통합비교.md) |
+| Final | Runtime and guidance | [Folder (Korean source)](../최종) · [User guide (Korean source)](../최종/사용%20안내.md) · [Current integration comparison](../9차/docs/중앙통합비교.md) · [Historical contents](../3차/docs/최종%20구성.md) |
 
 Existing revisions are preserved. The final-delivery folder contains only the currently verified launch files and user guide, without mixing in code, historical files, or operational materials. Revisions are software change bundles; they do not represent independent test counts or investment performance.
 
@@ -190,15 +204,15 @@ The tool incorporates Toss's base trading fee of 0.1% and the public default ass
 
 This software project has no paper or manuscript. Unit, display, and API-boundary checks and a separate review are performed. Publication is checked through the current remote commit, complete tree, key raw HTTP files, and revision links. Historical failures and unverified UI areas remain in separate local records.
 
-## Current revision 6 dashboard integration
+## Historical revision 6 dashboard integration
 
 Revision 6 contains the approved web assets, theme generator, palette, licenses, and Rust source. Runtime no longer needs the revision 7 directory. Engine code, private data, models, and configuration are preserved. Existing UI and Rust checks are reused; integration checks cover served asset bytes, the default launcher, and the active worker. No speed, forecasting, or return improvement is claimed.
 
-[Current usage (Korean source)](../6차/사용%20안내.md) · [Integration comparison](../6차/docs/화면%20통합%20비교.md)
+[Current revision 9 usage](../9차/en/README.md) · [Historical revision 6 usage (Korean source)](../6차/사용%20안내.md) · [Integration comparison](../6차/docs/화면%20통합%20비교.md)
 
 ## Revision 8: loss attribution and prospective paper comparison
 
-The operating engine remains revision 6 on port 8879. Revision 8 reads the existing private paper account and creates four separate portfolios with identical starting holdings, cash and FX: daily model rebalance, a 5% / USD25 change filter, weekly model rebalance and unchanged holdings. The monitor records net return, excess return over holding and maximum observed drawdown. Each trade assumes existing fees and adverse 5bp pricing. It never submits brokerage orders or automatically adopts a winning strategy. Future outperformance is unproven; it runs only while the PC process is active and requires bars starting after activation following a new process, legacy restoration, STOP release or an observation gap greater than 90 seconds. Shorter gaps are treated as continuous observation.
+The operating engine remains revision 6; the current port-8879 dashboard is revision 9. Revision 8 reads the existing private paper account and creates four separate portfolios with identical starting holdings, cash and FX: daily model rebalance, a 5% / USD25 change filter, weekly model rebalance and unchanged holdings. The monitor records net return, excess return over holding and maximum observed drawdown. Each trade assumes existing fees and adverse 5bp pricing. It never submits brokerage orders or automatically adopts a winning strategy. Future outperformance is unproven; it runs only while the PC process is active and requires bars starting after activation following a new process, legacy restoration, STOP release or an observation gap greater than 90 seconds. Shorter gaps are treated as continuous observation.
 
 [Revision 8 source and Korean documentation](../8차/) · [Full public diff](../8차/docs/8차%20전체%20비교.md)
 

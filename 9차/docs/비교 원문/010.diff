@@ -1,0 +1,993 @@
++.reference-top.topbar{width:100%;padding:19px 24px;margin:0;border:0;background:linear-gradient(115deg,#142e46,#174454);color:#fff;min-height:86px}.reference-top .top-brand{display:flex;align-items:center;gap:12px;text-align:left;justify-content:flex-start}.reference-top h1{font-size:22px;line-height:1.3;color:#fff;margin:3px 0 0;letter-spacing:-.04em}.reference-top small{font-size:11px;color:#b7d1e0}.top-mark{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:12px;background:#ffffff12;border:1px solid #ffffff25;color:#8bd4c5}.reference-top #clock{color:#cee3ef;font-size:12px}.reference-top button{color:#ebfbff;background:#ffffff09;border:1px solid #85b1c366;font-size:12px}.reference-top .mode-label{border:1px solid #7ac3b144;color:#bdebdc;background:#ffffff0c;border-radius:20px;font-size:11px}[data-theme=dark] .reference-top{background:linear-gradient(115deg,#18283e,#242c49)}
++.dashboard-layout{width:min(1680px,calc(100% - 48px));margin:24px auto;display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;align-items:start}.dashboard-layout>.sidebar{position:sticky;inset:auto;top:24px;width:218px;margin:0;padding:20px 12px;max-height:calc(100dvh - 48px);overflow:auto}.dashboard-layout>main{margin:0;padding:0;max-width:none}.category-title{font-size:13px;padding:0 10px;line-height:1.4}.category-title small{display:block;color:var(--muted);font-size:11px;margin-top:12px}.sidebar nav{margin-top:18px}.sidebar nav a span{font-size:17px}.sidebar-bottom{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.sidebar-bottom p{font-size:11px}.dashboard-layout .section{padding-top:10px}.dashboard-layout .section-heading{margin-bottom:26px}.connection{margin-bottom:14px;padding-top:0;font-size:12px}.stage-panel{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.stage-panel h3{margin:0 0 12px;font-size:16px}.stage-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stage-slot{height:8px;background:var(--line);border-radius:6px}.stage-slot.done{background:linear-gradient(90deg,#6f80bc,#a5a0d4)}.stage-slot.current{background:linear-gradient(90deg,#d39b54,#e9c78b)}.stage-panel p,.stage-panel summary{font-size:12px;margin-top:10px}.stage-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}.storage-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px}.storage-card>span{font-size:12px;color:var(--muted)}.storage-card>strong{font-size:23px;line-height:1.25;margin-top:10px;display:block}.storage-card>small{display:block;font-size:11px;margin-top:8px}.storage-card .real-track{height:8px}
++@media(max-width:900px){.dashboard-layout{width:calc(100% - 28px);grid-template-columns:minmax(0,1fr);gap:16px;margin:14px auto}.dashboard-layout>.sidebar{position:static;width:auto;max-height:none;overflow:visible;padding:12px}.category-title,.dashboard-layout .sidebar-bottom{display:none}.dashboard-layout .sidebar nav{margin:0}.dashboard-layout .sidebar nav a span{display:none}.reference-top.topbar{padding:16px 14px;align-items:flex-start;gap:14px}.reference-top .top-brand{flex-wrap:nowrap}.reference-top>div:last-child{justify-content:flex-start}}
++@media(max-width:520px){.dashboard-layout{width:calc(100% - 22px);margin:11px auto}.reference-top.topbar{padding:16px 11px}.reference-top h1{font-size:22px}.reference-top>div{max-width:100%}.top-mark{width:36px;height:36px}.storage-card{padding:16px}}
+diff --git a/9차/검사.cjs b/9차/검사.cjs
+new file mode 100644
+index 0000000..b6b00ff
+--- /dev/null
++++ b/9차/검사.cjs
+@@ -0,0 +1,15 @@
++const assert=require('node:assert/strict');
++const {Progress,duration,bytes,buttonState}=require('./web/progress.js');
++const p=new Progress();
++assert.equal(p.update({status:'training',step:0,total_steps:0},'running',0).percent,null);
++assert.equal(p.update({round:1,status:'training',step:1,total_steps:10},'running',1000).eta,null);
++p.update({round:1,status:'training',step:2,total_steps:10},'running',2000);
++let v=p.update({round:1,status:'training',step:3,total_steps:10},'running',3000);
++assert.equal(v.percent,30);assert.ok(v.eta.low>0 && v.eta.high>=v.eta.low);
++assert.equal(p.update({round:1,status:'training',step:3,total_steps:10},'paused',90000).eta,null);
++assert.equal(p.update({round:1,status:'training',step:4,total_steps:10},'running',100000).eta,null);
++assert.equal(p.update({round:1,status:'completed',step:10,total_steps:10},'running',101000).eta,null);
++assert.equal(buttonState('paused',true).pause,true);assert.equal(buttonState('paused',true).resume,false);
++assert.equal(buttonState('running',false).stop,true);
++assert.equal(bytes(1000**3),'1.0 GB');assert.equal(bytes(1024**3),'1.1 GB');assert.match(duration(172800),/일/);
++console.log('진행·ETA·일시정지·상태·단위 계약 PASS');
+diff --git a/9차/검사.py b/9차/검사.py
+new file mode 100644
+index 0000000..88ab2e3
+--- /dev/null
++++ b/9차/검사.py
+@@ -0,0 +1,104 @@
++"""실제 원장·실행을 제어하지 않는 계약 검사입니다."""
++import importlib.util
++import json
++from pathlib import Path
++import tempfile
++import unittest
++
++from recovery import save_bundle, restore_bundle, fingerprint, cached_fit
++from controls import Controller
++
++class RecoveryTests(unittest.TestCase):
++    def test_completed_analysis_reused_and_changed_output_recomputed(self):
++        from recovery import cached_stage
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);calls=[];stats={}
++            def compute():calls.append(1);return {'prediction':[2,3],'mae':0.5}
++            for _ in range(2):cached_stage({'input':'a'},root/'stage.json',root/'result.json',compute,stats)
++            self.assertEqual(len(calls),1);self.assertEqual(stats['reused_analysis'],1)
++            (root/'result.json').write_text('{}')
++            cached_stage({'input':'a'},root/'stage.json',root/'result.json',compute,stats)
++            self.assertEqual(len(calls),2)
++    def test_changed_preprocessing_is_not_reused(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);model=root/'model';model.mkdir();calls=[]
++            context={'input':'a','code':'b','split':'c','settings':{},'seed':1,'runtime':'x'}
++            def fit():calls.append(1);(model/'model.json').write_text('{}');return 0
++            cached_fit(context,{'scale':1},root/'receipt.json',model,fit,lambda p:0,{})
++            cached_fit(context,{'scale':2},root/'receipt.json',model,fit,lambda p:0,{})
++            self.assertEqual(len(calls),2)
++    def test_empty_stage_is_not_complete(self):
++        from recovery import save_stage
++        with tempfile.TemporaryDirectory() as d:
++            with self.assertRaises(ValueError):save_stage([],{},Path(d)/'stage.json')
++    def test_interruption_then_model_reuse_counts_actual_fits(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);model=root/'model';model.mkdir();calls=[]
++            context={'input':'a','code':'b','split':'c','settings':{},'seed':1,'runtime':'x'}
++            def fit():
++                calls.append('fit');(model/'model.json').write_text('{"weight":7}');return 7
++            def load(path):return json.loads((path/'model.json').read_text())['weight']
++            stats={};self.assertEqual(cached_fit(context,{},root/'receipt.json',model,fit,load,stats),7)
++            # 함수 객체·상태를 버린 뒤 파일만으로 복원합니다.
++            fresh={};self.assertEqual(cached_fit(context,{},root/'receipt.json',model,fit,load,fresh),7)
++            self.assertEqual(calls,['fit']);self.assertEqual(stats['new_fit'],1);self.assertEqual(fresh['reused_fit'],1)
++
++    def test_model_and_preprocess_restore_then_corruption_rejected(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);model=root/'model';model.mkdir();(model/'model.json').write_text('{"weight":4}')
++            context={'input':'abc','code':'def','split':[1,2],'settings':{'lr':1e-6},'seed':42,'runtime':'fixture-v1'}
++            receipt=save_bundle(model,context,{'scale':3},root/'receipt.json')
++            restored=restore_bundle(root/'receipt.json',context)
++            self.assertEqual(json.loads((restored/'model.json').read_text())['weight'],4)
++            with self.assertRaises(ValueError):restore_bundle(root/'receipt.json',{**context,'seed':43})
++            (model/'model.json').write_text('{"weight":5}')
++            with self.assertRaises(ValueError):restore_bundle(root/'receipt.json',context)
++
++class ControlTests(unittest.TestCase):
++    def test_owned_supervisor_keeps_identity_during_worker_backoff(self):
++        from controls import owned_processes
++        from unittest.mock import patch
++        from types import SimpleNamespace
++        script=Path(__file__).parent/'fixture.py'
++        row=SimpleNamespace(pid=101,info={'pid':101,'ppid':100,'create_time':3.0,'cmdline':['python.exe',str(script),'start'],'name':'python.exe'})
++        with patch('psutil.process_iter',return_value=[row]):self.assertEqual(len(owned_processes([script])),1)
++
++    def test_pause_not_accepted_while_training_has_no_memory_pause_boundary(self):
++        with tempfile.TemporaryDirectory() as d:
++            c=Controller(Path(d),lambda:[{'pid':1,'created':1,'script':'fixture'}],lambda:{'job':{},'training':{'status':'training'}},lambda *a:self.fail('수집학습중 pause 호출'))
++            with self.assertRaises(ValueError):c.command('pause',c.view()['run_id'])
++            self.assertEqual(c.view()['phase'],'running')
++    def test_partial_resume_rolls_back_to_same_paused_state(self):
++        with tempfile.TemporaryDirectory() as d:
++            calls=[];targets=[{'pid':1,'created':1.0,'script':'fixture'},{'pid':2,'created':1.0,'script':'fixture'}]
++            def op(action,t):
++                calls.append((action,t['pid']))
++                if action=='resume' and t['pid']==2:raise OSError('fixture resume failed')
++            c=Controller(Path(d),lambda:targets,lambda:{'job':{'next_run_at':'future'},'training':{'status':'waiting_new_data'}},op)
++            run=c.view()['run_id'];c.command('pause',run)
++            with self.assertRaises(OSError):c.command('resume',run)
++            self.assertEqual(c.view()['phase'],'paused')
++            self.assertEqual(calls[-1],('suspend',1))
++    def test_pause_resume_requires_same_instance_and_preserves_stop(self):
++        with tempfile.TemporaryDirectory() as d:
++            calls=[];targets=[{'pid':123,'created':1.0,'script':'fixture'}]
++            c=Controller(Path(d),lambda:targets,lambda:{'job':{'next_run_at':'future'},'training':{'status':'waiting_new_data'}},lambda action,t:calls.append((action,t['pid'])))
++            run=c.view()['run_id'];c.command('pause',run);self.assertEqual(c.view()['phase'],'paused')
++            self.assertEqual(calls,[('suspend',123)])
++            with self.assertRaises(ValueError):c.command('pause',run)
++            targets[0]['created']=2.0
++            with self.assertRaises(ValueError):c.command('resume',run)
++            self.assertEqual(len(calls),1)
++
++    def test_stop_before_resume_and_no_automatic_clear(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);calls=[];targets=[{'pid':123,'created':1.0,'script':'fixture'}]
++            def op(action,t):
++                if action=='resume':self.assertTrue((root/'중지요청').exists())
++                calls.append(action)
++            c=Controller(root,lambda:targets,lambda:{'job':{'next_run_at':'future'},'training':{'status':'waiting_new_data'}},op)
++            run=c.view()['run_id'];c.command('pause',run);c.command('stop',run)
++            self.assertEqual(calls,['suspend','resume']);self.assertTrue((root/'중지요청').exists())
++            c.tick();self.assertTrue((root/'중지요청').exists())
++
++if __name__=='__main__':unittest.main(verbosity=2)
+diff --git a/9차/경계검사.py b/9차/경계검사.py
+new file mode 100644
+index 0000000..7089e11
+--- /dev/null
++++ b/9차/경계검사.py
+@@ -0,0 +1,58 @@
++"""소유 시험 프로세스와 임시 HTTP 포트만 제어합니다."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import threading
++import time
++import unittest
++import urllib.error
++import urllib.request
++from controls import Controller,owned_processes,operate_owned
++from server import make_server
++
++class BoundaryTests(unittest.TestCase):
++    def test_real_owned_process_memory_pause_resume_and_stop(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);script=root/'fixture.py';counter=root/'counter'
++            script.write_text('import time\nfrom pathlib import Path\np=Path(__file__).parent\ni=0\nwhile not (p/"중지요청").exists():\n i+=1\n (p/"counter").write_text(str(i))\n time.sleep(.04)\n',encoding='utf-8')
++            child=subprocess.Popen([sys._base_executable,'-B','-X','utf8',str(script),'--worker'])
++            try:
++                end=time.time()+10
++                while not counter.exists() and time.time()<end:time.sleep(.05)
++                c=Controller(root,lambda:owned_processes([script]),lambda:{'job':{'next_run_at':'pending'},'training':{'status':'waiting_new_data'}},operate_owned)
++                run=c.view()['run_id'];self.assertIsNotNone(run);c.command('pause',run)
++                first=counter.read_text();time.sleep(.2);self.assertEqual(counter.read_text(),first)
++                c.command('resume',run);time.sleep(.2);self.assertGreater(int(counter.read_text()),int(first))
++                c.command('pause',run);c.command('stop',run);child.wait(timeout=10)
++                self.assertTrue((root/'중지요청').exists());self.assertEqual(c.view()['phase'],'stopped')
++            finally:
++                if child.poll() is None:
++                    # 이 시험에서 직접 만든 자식만 정리합니다.
++                    try:__import__('psutil').Process(child.pid).resume()
++                    except Exception:pass
++                    (root/'중지요청').write_text('fixture cleanup',encoding='utf-8');child.wait(timeout=10)
++
++    def test_http_origin_token_run_id_and_old_jobs_blocked(self):
++        class Fake:
++            token='fixture-token'
++            def __init__(self):self.calls=[]
++            def view(self):return {'display':{'command_token':self.token}}
++            def command(self,p):
++                if p['run_id']!='fixture-run':raise ValueError('실행 불일치')
++                self.calls.append(p);return {'phase':'paused'}
++        fake=Fake();server=make_server(0,fake);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
++        origin=f'http://127.0.0.1:{server.server_port}'
++        def post(path='/api/control',token='fixture-token',source=None,run='fixture-run'):
++            req=urllib.request.Request(origin+path,data=json.dumps({'action':'pause','run_id':run}).encode(),headers={'Content-Type':'application/json','Origin':source or origin,'X-Command-Token':token})
++            try:return urllib.request.urlopen(req,timeout=5).status
++            except urllib.error.HTTPError as e:return e.code
++        try:
++            self.assertEqual(post(token='wrong'),403);self.assertEqual(post(source='http://example.invalid'),403)
++            self.assertEqual(post(run='other-run'),409);self.assertEqual(post(path='/api/jobs'),404)
++            self.assertEqual(post(),202);self.assertEqual(len(fake.calls),1)
++            self.assertEqual(urllib.request.urlopen(origin+'/',timeout=5).status,200)
++        finally:server.shutdown();server.server_close();thread.join(5)
++if __name__=='__main__':unittest.main(verbosity=2)
+diff --git a/9차/디자인검사.cjs b/9차/디자인검사.cjs
+new file mode 100644
+index 0000000..a8318d2
+--- /dev/null
++++ b/9차/디자인검사.cjs
+@@ -0,0 +1,15 @@
++'use strict';
++const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
++const handlers={},events={},sections=['overview','holdings','trades','learning','validation','settings'].map(id=>({id,hidden:false}));
++const links=sections.map(s=>({hash:'#'+s.id,classList:{toggle(k,v){this[k]=v}},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]}}));
++function node(){return {children:[],style:{},dataset:{},append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},contains(){return false},getBoundingClientRect(){return {width:300,height:250}}};}
++let tip;const body=node();
++const context={location:{hash:'#learning'},document:{querySelectorAll(s){return s==='main>.section'?sections:links},createElement(){const n=node();tip??=n;return n;},body,addEventListener(k,f){(handlers[k]??=[]).push(f)}},window:{addEventListener(k,f){(events[k]??=[]).push(f)}},innerWidth:320,innerHeight:600};
++const emit=(bag,k,e)=>{for(const f of bag[k]||[])f(e)};
++vm.runInNewContext(fs.readFileSync(__dirname+'/web/design.js','utf8'),context);
++assert.equal(sections.filter(s=>!s.hidden)[0].id,'learning');assert.equal(links[3]['aria-current'],'page');
++context.location.hash='#trades';emit(events,'hashchange');assert.equal(sections.filter(s=>!s.hidden)[0].id,'trades');assert.equal(links[3]['aria-current'],undefined);
++let focused=false;const p={...node(),dataset:{label:'SPYM 단순 보유',date:'2026-12-01',value:'101.234'},closest(){return p},getBoundingClientRect(){return {left:310,bottom:580}},focus(){focused=true;emit(handlers,'focusin',{target:p})}};
++emit(handlers,'focusin',{target:p});assert.equal(tip.hidden,false);assert.equal(tip.style.left,'10px');assert.equal(tip.children[2].textContent,'101.234');
++emit(handlers,'keydown',{key:'Escape'});assert.equal(tip.hidden,true);assert.equal(focused,true);
++console.log('카테고리·현재 메뉴·원값 tooltip·320px 좌표 제한·Escape 복귀 계약 PASS (실제 렌더 검사 아님)');
+diff --git a/9차/변경기록.md b/9차/변경기록.md
+new file mode 100644
+index 0000000..ded888f
+--- /dev/null
++++ b/9차/변경기록.md
+@@ -0,0 +1,5 @@
++# 9차 변경 기록
++
++2026-12-03: 현재 8879 화면 서버 교체, 소유 실행 제어, 실제 진행·ETA·C/E 여유 용량·전진 비교 표시, 12차 기준 전체 배치·선택창·점 설명 카드·카테고리 전환을 추가했습니다. 기존 6차 학습과 8차 감시는 유지했습니다. 중간 optimizer 복구 연결, 실제 브라우저 렌더 검증, 수익 개선 입증은 완료 범위가 아닙니다.
++
++[상세](docs/9차%20상세.md) · [전체 비교](docs/9차%20전체%20비교.md)
+diff --git a/9차/화면검사.cjs b/9차/화면검사.cjs
+new file mode 100644
+index 0000000..68ea901
+--- /dev/null
++++ b/9차/화면검사.cjs
+@@ -0,0 +1,14 @@
++'use strict';
++const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
++const path=require('node:path');const root=__dirname;
++const source=fs.readFileSync(path.join(root,'web/app.js'),'utf8'),html=fs.readFileSync(path.join(root,'web/index.html'),'utf8');
++const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
++const nodes={};let calls=0,release;
++const element=()=>({textContent:'',innerHTML:'',dataset:{},style:{},open:false,disabled:false,classList:{toggle(){},add(){},remove(){}},setAttribute(){},addEventListener(){},querySelector(){return element()},checkValidity(){return true},scrollIntoView(){},focus(){}});
++const context={DisplayNumbers:require('./web/numbers.js'),document:{querySelector(s){return nodes[s]||=element()},querySelectorAll(){return []},documentElement:element()},window:{matchMedia(){return{matches:false}}},localStorage:{getItem(){return null},setItem(){}},setTimeout(){},AbortSignal,AbortController,URLSearchParams,console,fetch:()=>{calls++;return new Promise(r=>release=r)}};
++vm.createContext(context);vm.runInContext(source.replace(/poll\(\);\s*$/,''),context);
++// 렌더 함수의 DOM 계약도 실제 전체 코드를 읽어 확인합니다.
++for(const match of source.matchAll(/\$\('#([^']+)'\)/g))assert.ok(ids.includes(match[1]),`누락 ID ${match[1]}`);
++vm.runInContext('render=()=>{};const first=fetchState();const second=fetchState();if(first!==second)throw Error("중첩 상태 요청");',context);
++assert.equal(calls,1);release({ok:true,text:async()=>JSON.stringify({})});
++setImmediate(()=>{assert.equal(calls,1);console.log('전체 기존 DOM ID·중복 ID·상태 요청 공유 계약 PASS')});
+diff --git a/최종/대시보드 실행.cmd b/최종/대시보드 실행.cmd
+index bd770db..c2d2f28 100644
+--- a/최종/대시보드 실행.cmd	
++++ b/최종/대시보드 실행.cmd	
+@@ -1,5 +1,5 @@
+-@echo off
++﻿@echo off
+ chcp 65001 >nul
+-cd /d "%~dp0..\6차"
+-"..\1차\.venv\Scripts\python.exe" -B -X utf8 server.py --port 8879 --continuous
++cd /d "%~dp0..\9차"
++"..\1차\.venv\Scripts\python.exe" -B -X utf8 server.py --port 8879
+ if errorlevel 1 pause
+diff --git a/최종/사용 안내.md b/최종/사용 안내.md
+index 976ec18..52c6c4e 100644
+--- a/최종/사용 안내.md	
++++ b/최종/사용 안내.md	
+@@ -1,356 +1,368 @@
+-<!-- language-choice:start -->
+-🔵 **한국어** · [English overview](../en/README.md)
+-<!-- language-choice:end -->
+-
+-# 장기투자 모의운용 사용 안내
+-
+-<!-- reading-levels:start -->
+-[LEVEL 1 - Beginner](#user-content-reading-level-1) · [LEVEL 2 - Explorer](#user-content-reading-level-2) · [LEVEL 3 - Practitioner](#user-content-reading-level-3) · [LEVEL 4 - Advanced](#user-content-reading-level-4) · [LEVEL 5 - Expert](#user-content-reading-level-5)
+-
+-프로젝트 전체의 설명은 [LEVEL 1 - Beginner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)부터 [LEVEL 5 - Expert](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)까지 같은 범위로 연결됩니다.
+-
+-<details open>
+-<summary>LEVEL 1 · Beginner — 목적과 동작부터</summary>
+-
+-<a id="reading-level-1"></a>
+-## LEVEL 1 - Beginner
+-
+-### LEVEL 1 · 처음 읽는 분을 위한 동작과 결과
+-
+-| 구분 | 동작·조건과 확인 범위 |
+-| --- | --- |
+-| 시작 파일·환경 연결 | 시작 파일로 대시보드를 열면 6차 코드가 1차 실행 환경·가상 원장·마지막 Chronos-2 가중치를 이어 씁니다. |
+-| 창 닫기·운용 중지 | 창을 닫는 것은 학습 중지가 아니므로 멈출 때는 운용 중지를 누릅니다. |
+-| 가상 원금·계좌 범위 | 원금은 가상 원화 100만 원이며 실제 계좌는 연결하지 않습니다. |
+-| 비용 가정의 한계 | 수수료 기본 0.1%와 환전·SEC 비용 가정은 실제 토스 전체 비용과 다릅니다. |
+-| 보유·거래·대기 구분 | 보유·거래·환전과 대기 상태를 따로 보고 체결이 없으면 0건으로 읽습니다. |
+-| 학습·매매 독립성 | 학습을 계속해도 매번 매매할 필요는 없습니다. |
+-
+-
+-### LEVEL 1 · 이 자료의 세부 조건을 함께 읽기
+-
+-| 구분 | 동작·조건과 확인 범위 |
+-| --- | --- |
+-| 대시보드 시작 | `최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. |
+-| 코드·환경·원장 계승 | 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. |
+-| 함께 보존할 폴더 | 1차와 6차 폴더를 함께 보존하세요. |
+-| 이전 화면 이력 | 이전 2차 화면과 문서는 이력으로 남깁니다. |
+-| 연속 학습 실행 조건 | PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. |
+-| 창 닫기·학습 중지 | 창을 닫는 것과 학습 중지는 다릅니다. |
+-| 운용 중지 버튼 | 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. |
+-| PC·네트워크 중단 한계 | 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다. |
+-| 치명 CUDA 복구 | 학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. |
+-| 복구 표시·사용자 중지 | 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. |
+-| 자동 복구의 한계 | 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다. |
+-| 모의 원금 | 모의 원금은 원화 100만 원입니다. |
+-| 기존 환전·현금 계승 | 달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다. |
+-| 실제 계좌 미연결 | 사용자의 실제 보유와 토스 계좌는 연결하지 않습니다. |
+-| 기본 비용·실제 거래 차이 | 기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다. |
+-| 비용 정책 재확인 시점 | 비용 정책은 2027년 전환 전에 다시 확인해야 합니다. |
+-| 보유·손익 확인 | ‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. |
+-| 주문·체결·환전 구분 | 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. |
+-| 거래 페이지·필터 | ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. |
+-| 미체결 표시 | 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다. |
+-| 자동 선택 후보 목록 | 자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다. |
+-| 후보 선택 조건 | 모델 예측·비용·현금 제약으로 선택합니다. |
+-| 후보 검증 범위 | 모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다. |
+-| 제외한 투자 방식 | 차입·공매도·레버리지 ETF는 사용하지 않습니다. |
+-| 학습·거래 독립성 | 학습을 계속해도 매번 거래할 필요는 없습니다. |
+-| 학습 입력 자료 | 학습 자료는 무료 완결 일봉입니다. |
+-| 모의체결 입력·지연 | 실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다. |
+-| 시장 시간·가격 대기 | 현재 정규 장이어야 하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다. |
+-| 소급 체결 거부 | 과거 시가로 소급 체결하지 않습니다. |
+-| 상태 조회·시세 구분 | 화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다. |
+-| 백분율·원값 확인 | 백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다. |
+-| 원값 스냅샷 갱신 | 원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다. |
+-| 반올림 만점의 의미 | 반올림된 100.0%와 실제 원비율 1을 구분합니다. |
+-| 과거 비교·현재 수익 | 과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다. |
+-| 수익·실거래 검증 한계 | 수익 우위나 실거래 검증 완료를 의미하지 않습니다. |
+-| 화면 조작 지원 | 키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. |
+-| 미검증 화면 조합 | 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다. |
+-| GitHub 공개 범위 | 프로그램·일반 문서만 GitHub에 공개합니다. |
+-| 로컬 비공개 자료 | 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다. |
+-
+-
+-[이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
+-
+-
+-</details>
+-
+-<details>
+-<summary>LEVEL 2 · Explorer — 구성과 연결 원리</summary>
+-
+-<a id="reading-level-2"></a>
+-## LEVEL 2 - Explorer
+-
+-### LEVEL 2 · 구성과 조건의 관계
+-
+-| 구분 | 동작·조건과 확인 범위 |
+-| --- | --- |
+-| 최종 환경·계좌 연결 | 1차의 환경·저장 상태와 3차 화면·엔진이 연결된 최종 사용 안내입니다. |
+-| 후보 선택·제외 조건 | 후보 15 종의 선택은 예측·비용·현금 제약을 따르며 차입·공매도·레버리지 ETF를 사용하지 않습니다. |
+-| 학습·체결 입력 분리 | 학습 입력인 완결 일봉과 체결 입력인 주문 뒤 정규 장 완결 1분봉·최대 20분을 구분합니다. |
+-| 상태 주기·실시간 시세 | 1초 상태 조회를 초 단위 실시간 시세로 해석하지 않습니다. |
+-| 복구·중단 조건 구분 | 치명 CUDA 복구도 사용자 중지·전원·절전·인터넷 장애와 경계가 다릅니다. |
+-
+-
+-### LEVEL 2 · 이 자료의 세부 조건을 함께 읽기
+-
+-| 구분 | 동작·조건과 확인 범위 |
+-| --- | --- |
+-| 대시보드 시작 | `최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. |
+-| 코드·환경·원장 계승 | 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. |
+-| 함께 보존할 폴더 | 1차와 6차 폴더를 함께 보존하세요. |
+-| 이전 화면 이력 | 이전 2차 화면과 문서는 이력으로 남깁니다. |
+-| 연속 학습 실행 조건 | PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. |
+-| 창 닫기·학습 중지 | 창을 닫는 것과 학습 중지는 다릅니다. |
+-| 운용 중지 버튼 | 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. |
+-| PC·네트워크 중단 한계 | 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다. |
+-| 치명 CUDA 복구 | 학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. |
+-| 복구 표시·사용자 중지 | 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. |
+-| 자동 복구의 한계 | 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다. |
+-| 모의 원금 | 모의 원금은 원화 100만 원입니다. |
+-| 기존 환전·현금 계승 | 달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다. |
+-| 실제 계좌 미연결 | 사용자의 실제 보유와 토스 계좌는 연결하지 않습니다. |
+-| 기본 비용·실제 거래 차이 | 기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다. |
+-| 비용 정책 재확인 시점 | 비용 정책은 2027년 전환 전에 다시 확인해야 합니다. |
+-| 보유·손익 확인 | ‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. |
+-| 주문·체결·환전 구분 | 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. |
+-| 거래 페이지·필터 | ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. |
+-| 미체결 표시 | 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다. |
+-| 자동 선택 후보 목록 | 자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다. |
+-| 후보 선택 조건 | 모델 예측·비용·현금 제약으로 선택합니다. |
+-| 후보 검증 범위 | 모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다. |
+-| 제외한 투자 방식 | 차입·공매도·레버리지 ETF는 사용하지 않습니다. |
+-| 학습·거래 독립성 | 학습을 계속해도 매번 거래할 필요는 없습니다. |
+-| 학습 입력 자료 | 학습 자료는 무료 완결 일봉입니다. |
+-| 모의체결 입력·지연 | 실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다. |
+-| 시장 시간·가격 대기 | 현재 정규 장이어야 하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다. |
+-| 소급 체결 거부 | 과거 시가로 소급 체결하지 않습니다. |
+-| 상태 조회·시세 구분 | 화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다. |
+-| 백분율·원값 확인 | 백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다. |
+-| 원값 스냅샷 갱신 | 원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다. |
+-| 반올림 만점의 의미 | 반올림된 100.0%와 실제 원비율 1을 구분합니다. |
+-| 과거 비교·현재 수익 | 과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다. |
+-| 수익·실거래 검증 한계 | 수익 우위나 실거래 검증 완료를 의미하지 않습니다. |
+-| 화면 조작 지원 | 키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. |
+-| 미검증 화면 조합 | 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다. |
+-| GitHub 공개 범위 | 프로그램·일반 문서만 GitHub에 공개합니다. |
+-| 로컬 비공개 자료 | 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다. |
+-
+-
+-[이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
+-
+-
+-</details>
+-
+-<details>
+-<summary>LEVEL 3 · Practitioner — 준비·실행·결과 확인</summary>
+-
+-<a id="reading-level-3"></a>
+-## LEVEL 3 - Practitioner
+-
+-### LEVEL 3 · 사용·실험 조건을 대조하는 순서
+-
+-| 구분 | 동작·조건과 확인 범위 |
+-| --- | --- |
+-| 보존 폴더·화면 확인 | 1차/3차 폴더와 최종 시작 파일을 함께 보존하고 8879 대시보드에서 보유·거래·필터·페이지·환전을 확인합니다. |
+-| 중지·원금·비용 확인 | 운용 중지 뒤 감시 재시작 여부를 구분하고 가상 원금 100만 원·수수료 0.1%·비용 가정·2027년 전환 전 재확인 조건을 읽습니다. |
+-| 체결 시한·수치 표시 | 주문 후 정규 장 1분봉과 20분 시한, 원값 수동 스냅샷·첫째 자리 반올림을 점검합니다. |
+-| 조작 지원·미검증 구분 | 키보드·가로 스크롤·테마·모션 지원과 전체 hover·200% 확대·전체 터치 미검증을 나눕니다. |
+-
+-
+-### LEVEL 3 · 이 자료의 세부 조건을 함께 읽기
+-
+-| 구분 | 동작·조건과 확인 범위 |
+-| --- | --- |
+-| 대시보드 시작 | `최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. |
+-| 코드·환경·원장 계승 | 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. |
+-| 함께 보존할 폴더 | 1차와 6차 폴더를 함께 보존하세요. |
+-| 이전 화면 이력 | 이전 2차 화면과 문서는 이력으로 남깁니다. |
+-| 연속 학습 실행 조건 | PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. |
+-| 창 닫기·학습 중지 | 창을 닫는 것과 학습 중지는 다릅니다. |
+-| 운용 중지 버튼 | 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. |
+-| PC·네트워크 중단 한계 | 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다. |
+-| 치명 CUDA 복구 | 학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. |
+-| 복구 표시·사용자 중지 | 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. |
+-| 자동 복구의 한계 | 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다. |
+-| 모의 원금 | 모의 원금은 원화 100만 원입니다. |
+-| 기존 환전·현금 계승 | 달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다. |
+-| 실제 계좌 미연결 | 사용자의 실제 보유와 토스 계좌는 연결하지 않습니다. |
+-| 기본 비용·실제 거래 차이 | 기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다. |
+-| 비용 정책 재확인 시점 | 비용 정책은 2027년 전환 전에 다시 확인해야 합니다. |
+-| 보유·손익 확인 | ‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. |
+-| 주문·체결·환전 구분 | 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. |
+-| 거래 페이지·필터 | ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. |
+-| 미체결 표시 | 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다. |
+-| 자동 선택 후보 목록 | 자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다. |
+-| 후보 선택 조건 | 모델 예측·비용·현금 제약으로 선택합니다. |
+-| 후보 검증 범위 | 모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다. |
+-| 제외한 투자 방식 | 차입·공매도·레버리지 ETF는 사용하지 않습니다. |
+-| 학습·거래 독립성 | 학습을 계속해도 매번 거래할 필요는 없습니다. |
+-| 학습 입력 자료 | 학습 자료는 무료 완결 일봉입니다. |
+-| 모의체결 입력·지연 | 실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다. |
+-| 시장 시간·가격 대기 | 현재 정규 장이어야 하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다. |
+-| 소급 체결 거부 | 과거 시가로 소급 체결하지 않습니다. |
+-| 상태 조회·시세 구분 | 화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다. |
+-| 백분율·원값 확인 | 백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다. |
+-| 원값 스냅샷 갱신 | 원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다. |
+-| 반올림 만점의 의미 | 반올림된 100.0%와 실제 원비율 1을 구분합니다. |
+-| 과거 비교·현재 수익 | 과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다. |
+-| 수익·실거래 검증 한계 | 수익 우위나 실거래 검증 완료를 의미하지 않습니다. |
+-| 화면 조작 지원 | 키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. |
+-| 미검증 화면 조합 | 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다. |
+-| GitHub 공개 범위 | 프로그램·일반 문서만 GitHub에 공개합니다. |
+-| 로컬 비공개 자료 | 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다. |
+-
+-
+-[이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
+-
+-
+-</details>
+-
+-<details>
+-<summary>LEVEL 4 · Advanced — 구현·설계·실패 처리</summary>
+-
+-<a id="reading-level-4"></a>
+-## LEVEL 4 - Advanced
+-
+-### LEVEL 4 · 설계·평가·실패 경계
+-
+-| 구분 | 동작·조건과 확인 범위 |
+-| --- | --- |
+-| 최종 사용 경계 | 최종 사용 경계는 기존 환경/원장/가중치 계승, 사용자 중지와 치명 CUDA 재기동, 일봉 학습과 시간 제한 모의 체결의 분리입니다. |
+-| 후보·비용 가정 범위 | 15 후보는 모든 상장 ETF/토스 전 종목 검증이 아니고 0.1%·환전·SEC는 공개 기본 가정입니다. |
+-| 실거래·수익 재현 한계 | 실제 계좌·호가·배당·세금·결제의 완전 재현이나 수익 우위를 주장하지 않습니다. |
+-| 원값·표시·검증 범위 | 원값 불변성·수동 스냅샷과 표시 반올림, 조작별 실제 검증 범위를 함께 검토합니다. |
+-
+-
+-### LEVEL 4 · 이 자료의 세부 조건을 함께 읽기
+-
+-| 구분 | 동작·조건과 확인 범위 |
+-| --- | --- |
+-| 대시보드 시작 | `최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. |
+-| 코드·환경·원장 계승 | 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. |
+-| 함께 보존할 폴더 | 1차와 6차 폴더를 함께 보존하세요. |
+-| 이전 화면 이력 | 이전 2차 화면과 문서는 이력으로 남깁니다. |
+-| 연속 학습 실행 조건 | PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. |
+-| 창 닫기·학습 중지 | 창을 닫는 것과 학습 중지는 다릅니다. |
+-| 운용 중지 버튼 | 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. |
+-| PC·네트워크 중단 한계 | 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다. |
+-| 치명 CUDA 복구 | 학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. |
+-| 복구 표시·사용자 중지 | 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. |
+-| 자동 복구의 한계 | 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다. |
+-| 모의 원금 | 모의 원금은 원화 100만 원입니다. |
+-| 기존 환전·현금 계승 | 달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다. |
+-| 실제 계좌 미연결 | 사용자의 실제 보유와 토스 계좌는 연결하지 않습니다. |
+-| 기본 비용·실제 거래 차이 | 기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다. |
+-| 비용 정책 재확인 시점 | 비용 정책은 2027년 전환 전에 다시 확인해야 합니다. |
+-| 보유·손익 확인 | ‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. |
+-| 주문·체결·환전 구분 | 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. |
+-| 거래 페이지·필터 | ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. |
+-| 미체결 표시 | 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다. |
+-| 자동 선택 후보 목록 | 자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다. |
+-| 후보 선택 조건 | 모델 예측·비용·현금 제약으로 선택합니다. |
+-| 후보 검증 범위 | 모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다. |
+-| 제외한 투자 방식 | 차입·공매도·레버리지 ETF는 사용하지 않습니다. |
+-| 학습·거래 독립성 | 학습을 계속해도 매번 거래할 필요는 없습니다. |
+-| 학습 입력 자료 | 학습 자료는 무료 완결 일봉입니다. |
+-| 모의체결 입력·지연 | 실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다. |
+-| 시장 시간·가격 대기 | 현재 정규 장이어야 하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다. |
+-| 소급 체결 거부 | 과거 시가로 소급 체결하지 않습니다. |
+-| 상태 조회·시세 구분 | 화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다. |
+-| 백분율·원값 확인 | 백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다. |
+-| 원값 스냅샷 갱신 | 원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다. |
+-| 반올림 만점의 의미 | 반올림된 100.0%와 실제 원비율 1을 구분합니다. |
+-| 과거 비교·현재 수익 | 과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다. |
+-| 수익·실거래 검증 한계 | 수익 우위나 실거래 검증 완료를 의미하지 않습니다. |
+-| 화면 조작 지원 | 키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. |
+-| 미검증 화면 조합 | 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다. |
+-| GitHub 공개 범위 | 프로그램·일반 문서만 GitHub에 공개합니다. |
+-| 로컬 비공개 자료 | 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다. |
+-
+-
+-[이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
+-
+-</details>
+-
+-<details>
+-<summary>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</summary>
+-
+-<a id="reading-level-5"></a>
+-## LEVEL 5 - Expert
+-
+-기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](../3%EC%B0%A8/docs/%EC%B5%9C%EC%A2%85%20%EA%B5%AC%EC%84%B1.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
+-<!-- reading-levels:end -->
+-
+-
+-`최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. 1차와 6차 폴더를 함께 보존하세요. 이전 2차 화면과 문서는 이력으로 남깁니다.
+-
+-PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. 창을 닫는 것과 학습 중지는 다릅니다. 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다.
+-
+-학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다.
+-
+-모의 원금은 원화 100 만 원입니다.
+-
+-달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다.
+-
+-사용자의 실제 보유와 토스 계좌는 연결하지 않습니다.
+-
+-기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다.
+-
+-비용 정책은 2027년 전환 전에 다시 확인해야 합니다.
+-
+-‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다.
+-
+-자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다.
+-
+-모델 예측·비용·현금 제약으로 선택합니다.
+-
+-모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다.
+-
+-차입·공매도·레버리지 ETF는 사용하지 않습니다.
+-
+-학습을 계속해도 매번 거래할 필요는 없습니다.
+-
+-학습 자료는 무료 완결 일봉입니다.
+-
+-실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다.
+-
+-현재 정규 장이어야하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다.
+-
+-과거 시가로 소급 체결하지 않습니다.
+-
+-화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다.
+-
+-백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다.
+-
+-원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다.
+-
+-반올림된 100.0%와 실제 원비율 1을 구분합니다.
+-
+-과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다.
+-
+-수익 우위나 실거래 검증 완료를 의미하지 않습니다.
+-
+-키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다.
+-
+-프로그램·일반 문서만 GitHub에 공개합니다. 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다.
+-
+-</details>
+-
+-
+-## 현재 실행 경로
+-
+-**현재 기준:** 실험·운용 프로젝트는 6차입니다. 디자인 7차의 최신 Astryx 화면을 6차/web에 실제 교체했으며 기본 주소는 http://127.0.0.1:8879/ 입니다. 7차 화면 서버는 이전 디자인 검토 이력이며 기본 실행 경로가 아닙니다.
+-
+-| 구분 | 통합 후 동작 |
+-| --- | --- |
+-| 실행 | 최종/대시보드 실행.cmd → 6차/server.py → 8879 |
+-| 화면 | 6차/web의 Astryx CSS·Rust 생성 테마·44px 조작부·라이트/다크 |
+-| 상태·작업 요청 | 같은 6차 서버의 기존 API로 직접 연결, 7차 프록시 의존 없음 |
+-| 데이터·모델 | 기존 1차 실행 환경·비공개 계좌·체크포인트 유지 |
+-| 실행 중인 작업 | 화면 교체를 위해 서버·학습을 중단하거나 재시작하지 않음 |
+-| 검사 | 동일 화면의 기존 독립 검사 재사용, 6차 제공 파일·실행 연결만 추가 확인 |
+-
+-[현재 6차 사용 안내](../6차/사용%20안내.md)
++# 현재 화면 · 9차
++
++8879 화면 서버는 9차입니다. 기존 6차 학습·모의운용과 8차 비교 감시는 유지합니다. 실행 파일은 화면만 열며 사용자 중지를 해제하지 않습니다.
++
++[LEVEL 1](../9차/docs/읽기안내/레벨1.md) · [LEVEL 2](../9차/docs/읽기안내/레벨2.md) · [LEVEL 3](../9차/docs/읽기안내/레벨3.md) · [LEVEL 4](../9차/docs/읽기안내/레벨4.md) · [LEVEL 5](../9차/docs/읽기안내/레벨5.md)
++
++[9차 상세](../9차/docs/9차%20상세.md) · [전체 차수](../9차/docs/REVISION_INDEX.md)
++
++<details><summary>이전 사용 안내 보존</summary>
++
++<!-- language-choice:start -->
++🔵 **한국어** · [English overview](../en/README.md)
++<!-- language-choice:end -->
++
++# 장기투자 모의운용 사용 안내
++
++<!-- reading-levels:start -->
++[LEVEL 1 - Beginner](#user-content-reading-level-1) · [LEVEL 2 - Explorer](#user-content-reading-level-2) · [LEVEL 3 - Practitioner](#user-content-reading-level-3) · [LEVEL 4 - Advanced](#user-content-reading-level-4) · [LEVEL 5 - Expert](#user-content-reading-level-5)
++
++프로젝트 전체의 설명은 [LEVEL 1 - Beginner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)부터 [LEVEL 5 - Expert](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)까지 같은 범위로 연결됩니다.
++
++<details open>
++<summary>LEVEL 1 · Beginner — 목적과 동작부터</summary>
++
++<a id="reading-level-1"></a>
++## LEVEL 1 - Beginner
++
++### LEVEL 1 · 처음 읽는 분을 위한 동작과 결과
++
++| 구분 | 동작·조건과 확인 범위 |
++| --- | --- |
++| 시작 파일·환경 연결 | 시작 파일로 대시보드를 열면 6차 코드가 1차 실행 환경·가상 원장·마지막 Chronos-2 가중치를 이어 씁니다. |
++| 창 닫기·운용 중지 | 창을 닫는 것은 학습 중지가 아니므로 멈출 때는 운용 중지를 누릅니다. |
++| 가상 원금·계좌 범위 | 원금은 가상 원화 100만 원이며 실제 계좌는 연결하지 않습니다. |
++| 비용 가정의 한계 | 수수료 기본 0.1%와 환전·SEC 비용 가정은 실제 토스 전체 비용과 다릅니다. |
++| 보유·거래·대기 구분 | 보유·거래·환전과 대기 상태를 따로 보고 체결이 없으면 0건으로 읽습니다. |
++| 학습·매매 독립성 | 학습을 계속해도 매번 매매할 필요는 없습니다. |
++
++
++### LEVEL 1 · 이 자료의 세부 조건을 함께 읽기
++
++| 구분 | 동작·조건과 확인 범위 |
++| --- | --- |
++| 대시보드 시작 | `최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. |
++| 코드·환경·원장 계승 | 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. |
++| 함께 보존할 폴더 | 1차와 6차 폴더를 함께 보존하세요. |
++| 이전 화면 이력 | 이전 2차 화면과 문서는 이력으로 남깁니다. |
++| 연속 학습 실행 조건 | PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. |
++| 창 닫기·학습 중지 | 창을 닫는 것과 학습 중지는 다릅니다. |
++| 운용 중지 버튼 | 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. |
++| PC·네트워크 중단 한계 | 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다. |
++| 치명 CUDA 복구 | 학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. |
++| 복구 표시·사용자 중지 | 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. |
++| 자동 복구의 한계 | 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다. |
++| 모의 원금 | 모의 원금은 원화 100만 원입니다. |
++| 기존 환전·현금 계승 | 달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다. |
++| 실제 계좌 미연결 | 사용자의 실제 보유와 토스 계좌는 연결하지 않습니다. |
++| 기본 비용·실제 거래 차이 | 기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다. |
++| 비용 정책 재확인 시점 | 비용 정책은 2027년 전환 전에 다시 확인해야 합니다. |
++| 보유·손익 확인 | ‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. |
++| 주문·체결·환전 구분 | 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. |
++| 거래 페이지·필터 | ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. |
++| 미체결 표시 | 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다. |
++| 자동 선택 후보 목록 | 자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다. |
++| 후보 선택 조건 | 모델 예측·비용·현금 제약으로 선택합니다. |
++| 후보 검증 범위 | 모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다. |
++| 제외한 투자 방식 | 차입·공매도·레버리지 ETF는 사용하지 않습니다. |
++| 학습·거래 독립성 | 학습을 계속해도 매번 거래할 필요는 없습니다. |
++| 학습 입력 자료 | 학습 자료는 무료 완결 일봉입니다. |
++| 모의체결 입력·지연 | 실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다. |
++| 시장 시간·가격 대기 | 현재 정규 장이어야 하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다. |
++| 소급 체결 거부 | 과거 시가로 소급 체결하지 않습니다. |
++| 상태 조회·시세 구분 | 화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다. |
++| 백분율·원값 확인 | 백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다. |
++| 원값 스냅샷 갱신 | 원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다. |
++| 반올림 만점의 의미 | 반올림된 100.0%와 실제 원비율 1을 구분합니다. |
++| 과거 비교·현재 수익 | 과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다. |
++| 수익·실거래 검증 한계 | 수익 우위나 실거래 검증 완료를 의미하지 않습니다. |
++| 화면 조작 지원 | 키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. |
++| 미검증 화면 조합 | 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다. |
++| GitHub 공개 범위 | 프로그램·일반 문서만 GitHub에 공개합니다. |
++| 로컬 비공개 자료 | 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다. |
++
++
++[이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
++
++
++</details>
++
++<details>
++<summary>LEVEL 2 · Explorer — 구성과 연결 원리</summary>
++
++<a id="reading-level-2"></a>
++## LEVEL 2 - Explorer
++
++### LEVEL 2 · 구성과 조건의 관계
++
++| 구분 | 동작·조건과 확인 범위 |
++| --- | --- |
++| 최종 환경·계좌 연결 | 1차의 환경·저장 상태와 3차 화면·엔진이 연결된 최종 사용 안내입니다. |
++| 후보 선택·제외 조건 | 후보 15 종의 선택은 예측·비용·현금 제약을 따르며 차입·공매도·레버리지 ETF를 사용하지 않습니다. |
++| 학습·체결 입력 분리 | 학습 입력인 완결 일봉과 체결 입력인 주문 뒤 정규 장 완결 1분봉·최대 20분을 구분합니다. |
++| 상태 주기·실시간 시세 | 1초 상태 조회를 초 단위 실시간 시세로 해석하지 않습니다. |
++| 복구·중단 조건 구분 | 치명 CUDA 복구도 사용자 중지·전원·절전·인터넷 장애와 경계가 다릅니다. |
++
++
++### LEVEL 2 · 이 자료의 세부 조건을 함께 읽기
++
++| 구분 | 동작·조건과 확인 범위 |
++| --- | --- |
++| 대시보드 시작 | `최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. |
++| 코드·환경·원장 계승 | 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. |
++| 함께 보존할 폴더 | 1차와 6차 폴더를 함께 보존하세요. |
++| 이전 화면 이력 | 이전 2차 화면과 문서는 이력으로 남깁니다. |
++| 연속 학습 실행 조건 | PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. |
++| 창 닫기·학습 중지 | 창을 닫는 것과 학습 중지는 다릅니다. |
++| 운용 중지 버튼 | 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. |
++| PC·네트워크 중단 한계 | 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다. |
++| 치명 CUDA 복구 | 학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. |
++| 복구 표시·사용자 중지 | 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. |
++| 자동 복구의 한계 | 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다. |
++| 모의 원금 | 모의 원금은 원화 100만 원입니다. |
++| 기존 환전·현금 계승 | 달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다. |
++| 실제 계좌 미연결 | 사용자의 실제 보유와 토스 계좌는 연결하지 않습니다. |
++| 기본 비용·실제 거래 차이 | 기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다. |
++| 비용 정책 재확인 시점 | 비용 정책은 2027년 전환 전에 다시 확인해야 합니다. |
++| 보유·손익 확인 | ‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. |
++| 주문·체결·환전 구분 | 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. |
++| 거래 페이지·필터 | ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. |
++| 미체결 표시 | 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다. |
++| 자동 선택 후보 목록 | 자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다. |
++| 후보 선택 조건 | 모델 예측·비용·현금 제약으로 선택합니다. |
++| 후보 검증 범위 | 모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다. |
++| 제외한 투자 방식 | 차입·공매도·레버리지 ETF는 사용하지 않습니다. |
++| 학습·거래 독립성 | 학습을 계속해도 매번 거래할 필요는 없습니다. |
++| 학습 입력 자료 | 학습 자료는 무료 완결 일봉입니다. |
++| 모의체결 입력·지연 | 실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다. |
++| 시장 시간·가격 대기 | 현재 정규 장이어야 하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다. |
++| 소급 체결 거부 | 과거 시가로 소급 체결하지 않습니다. |
++| 상태 조회·시세 구분 | 화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다. |
++| 백분율·원값 확인 | 백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다. |
++| 원값 스냅샷 갱신 | 원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다. |
++| 반올림 만점의 의미 | 반올림된 100.0%와 실제 원비율 1을 구분합니다. |
++| 과거 비교·현재 수익 | 과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다. |
++| 수익·실거래 검증 한계 | 수익 우위나 실거래 검증 완료를 의미하지 않습니다. |
++| 화면 조작 지원 | 키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. |
++| 미검증 화면 조합 | 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다. |
++| GitHub 공개 범위 | 프로그램·일반 문서만 GitHub에 공개합니다. |
++| 로컬 비공개 자료 | 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다. |
++
++
++[이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
++
++
++</details>
++
++<details>
++<summary>LEVEL 3 · Practitioner — 준비·실행·결과 확인</summary>
++
++<a id="reading-level-3"></a>
++## LEVEL 3 - Practitioner
++
++### LEVEL 3 · 사용·실험 조건을 대조하는 순서
++
++| 구분 | 동작·조건과 확인 범위 |
++| --- | --- |
++| 보존 폴더·화면 확인 | 1차/3차 폴더와 최종 시작 파일을 함께 보존하고 8879 대시보드에서 보유·거래·필터·페이지·환전을 확인합니다. |
++| 중지·원금·비용 확인 | 운용 중지 뒤 감시 재시작 여부를 구분하고 가상 원금 100만 원·수수료 0.1%·비용 가정·2027년 전환 전 재확인 조건을 읽습니다. |
++| 체결 시한·수치 표시 | 주문 후 정규 장 1분봉과 20분 시한, 원값 수동 스냅샷·첫째 자리 반올림을 점검합니다. |
++| 조작 지원·미검증 구분 | 키보드·가로 스크롤·테마·모션 지원과 전체 hover·200% 확대·전체 터치 미검증을 나눕니다. |
++
++
++### LEVEL 3 · 이 자료의 세부 조건을 함께 읽기
++
++| 구분 | 동작·조건과 확인 범위 |
++| --- | --- |
++| 대시보드 시작 | `최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. |
++| 코드·환경·원장 계승 | 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. |
++| 함께 보존할 폴더 | 1차와 6차 폴더를 함께 보존하세요. |
++| 이전 화면 이력 | 이전 2차 화면과 문서는 이력으로 남깁니다. |
++| 연속 학습 실행 조건 | PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. |
++| 창 닫기·학습 중지 | 창을 닫는 것과 학습 중지는 다릅니다. |
++| 운용 중지 버튼 | 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. |
++| PC·네트워크 중단 한계 | 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다. |
++| 치명 CUDA 복구 | 학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. |
++| 복구 표시·사용자 중지 | 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. |
++| 자동 복구의 한계 | 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다. |
++| 모의 원금 | 모의 원금은 원화 100만 원입니다. |
++| 기존 환전·현금 계승 | 달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다. |
++| 실제 계좌 미연결 | 사용자의 실제 보유와 토스 계좌는 연결하지 않습니다. |
++| 기본 비용·실제 거래 차이 | 기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다. |
++| 비용 정책 재확인 시점 | 비용 정책은 2027년 전환 전에 다시 확인해야 합니다. |
++| 보유·손익 확인 | ‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. |
++| 주문·체결·환전 구분 | 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. |
++| 거래 페이지·필터 | ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. |
++| 미체결 표시 | 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다. |
++| 자동 선택 후보 목록 | 자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다. |
++| 후보 선택 조건 | 모델 예측·비용·현금 제약으로 선택합니다. |
++| 후보 검증 범위 | 모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다. |
++| 제외한 투자 방식 | 차입·공매도·레버리지 ETF는 사용하지 않습니다. |
++| 학습·거래 독립성 | 학습을 계속해도 매번 거래할 필요는 없습니다. |
++| 학습 입력 자료 | 학습 자료는 무료 완결 일봉입니다. |
++| 모의체결 입력·지연 | 실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다. |
++| 시장 시간·가격 대기 | 현재 정규 장이어야 하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다. |
++| 소급 체결 거부 | 과거 시가로 소급 체결하지 않습니다. |
++| 상태 조회·시세 구분 | 화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다. |
++| 백분율·원값 확인 | 백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다. |
++| 원값 스냅샷 갱신 | 원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다. |
++| 반올림 만점의 의미 | 반올림된 100.0%와 실제 원비율 1을 구분합니다. |
++| 과거 비교·현재 수익 | 과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다. |
++| 수익·실거래 검증 한계 | 수익 우위나 실거래 검증 완료를 의미하지 않습니다. |
++| 화면 조작 지원 | 키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. |
++| 미검증 화면 조합 | 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다. |
++| GitHub 공개 범위 | 프로그램·일반 문서만 GitHub에 공개합니다. |
++| 로컬 비공개 자료 | 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다. |
++
++
++[이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
++
++
++</details>
++
++<details>
++<summary>LEVEL 4 · Advanced — 구현·설계·실패 처리</summary>
++
++<a id="reading-level-4"></a>
++## LEVEL 4 - Advanced
++
++### LEVEL 4 · 설계·평가·실패 경계
++
++| 구분 | 동작·조건과 확인 범위 |
++| --- | --- |
++| 최종 사용 경계 | 최종 사용 경계는 기존 환경/원장/가중치 계승, 사용자 중지와 치명 CUDA 재기동, 일봉 학습과 시간 제한 모의 체결의 분리입니다. |
++| 후보·비용 가정 범위 | 15 후보는 모든 상장 ETF/토스 전 종목 검증이 아니고 0.1%·환전·SEC는 공개 기본 가정입니다. |
++| 실거래·수익 재현 한계 | 실제 계좌·호가·배당·세금·결제의 완전 재현이나 수익 우위를 주장하지 않습니다. |
++| 원값·표시·검증 범위 | 원값 불변성·수동 스냅샷과 표시 반올림, 조작별 실제 검증 범위를 함께 검토합니다. |
++
++
++### LEVEL 4 · 이 자료의 세부 조건을 함께 읽기
++
++| 구분 | 동작·조건과 확인 범위 |
++| --- | --- |
++| 대시보드 시작 | `최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. |
++| 코드·환경·원장 계승 | 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. |
++| 함께 보존할 폴더 | 1차와 6차 폴더를 함께 보존하세요. |
++| 이전 화면 이력 | 이전 2차 화면과 문서는 이력으로 남깁니다. |
++| 연속 학습 실행 조건 | PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. |
++| 창 닫기·학습 중지 | 창을 닫는 것과 학습 중지는 다릅니다. |
++| 운용 중지 버튼 | 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. |
++| PC·네트워크 중단 한계 | 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다. |
++| 치명 CUDA 복구 | 학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. |
++| 복구 표시·사용자 중지 | 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. |
++| 자동 복구의 한계 | 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다. |
++| 모의 원금 | 모의 원금은 원화 100만 원입니다. |
++| 기존 환전·현금 계승 | 달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다. |
++| 실제 계좌 미연결 | 사용자의 실제 보유와 토스 계좌는 연결하지 않습니다. |
++| 기본 비용·실제 거래 차이 | 기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다. |
++| 비용 정책 재확인 시점 | 비용 정책은 2027년 전환 전에 다시 확인해야 합니다. |
++| 보유·손익 확인 | ‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. |
++| 주문·체결·환전 구분 | 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. |
++| 거래 페이지·필터 | ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. |
++| 미체결 표시 | 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다. |
++| 자동 선택 후보 목록 | 자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다. |
++| 후보 선택 조건 | 모델 예측·비용·현금 제약으로 선택합니다. |
++| 후보 검증 범위 | 모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다. |
++| 제외한 투자 방식 | 차입·공매도·레버리지 ETF는 사용하지 않습니다. |
++| 학습·거래 독립성 | 학습을 계속해도 매번 거래할 필요는 없습니다. |
++| 학습 입력 자료 | 학습 자료는 무료 완결 일봉입니다. |
++| 모의체결 입력·지연 | 실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다. |
++| 시장 시간·가격 대기 | 현재 정규 장이어야 하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다. |
++| 소급 체결 거부 | 과거 시가로 소급 체결하지 않습니다. |
++| 상태 조회·시세 구분 | 화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다. |
++| 백분율·원값 확인 | 백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다. |
++| 원값 스냅샷 갱신 | 원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다. |
++| 반올림 만점의 의미 | 반올림된 100.0%와 실제 원비율 1을 구분합니다. |
++| 과거 비교·현재 수익 | 과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다. |
++| 수익·실거래 검증 한계 | 수익 우위나 실거래 검증 완료를 의미하지 않습니다. |
++| 화면 조작 지원 | 키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. |
++| 미검증 화면 조합 | 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다. |
++| GitHub 공개 범위 | 프로그램·일반 문서만 GitHub에 공개합니다. |
++| 로컬 비공개 자료 | 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다. |
++
++
++[이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
++
++</details>
++
++<details>
++<summary>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</summary>
++
++<a id="reading-level-5"></a>
++## LEVEL 5 - Expert
++
++기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](../3%EC%B0%A8/docs/%EC%B5%9C%EC%A2%85%20%EA%B5%AC%EC%84%B1.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
++<!-- reading-levels:end -->
++
++
++`최종/대시보드 실행.cmd`를 실행하고 [대시보드](http://127.0.0.1:8879/)를 엽니다. 6차 코드가 1차의 전용 실행 환경·모의 원장·마지막 Chronos-2 가중치를 이어 사용합니다. 1차와 6차 폴더를 함께 보존하세요. 이전 2차 화면과 문서는 이력으로 남깁니다.
++
++PC가 켜져 있고 학습 프로세스가 실행 중일 때 같은 모델을 계속 추가 학습합니다. 창을 닫는 것과 학습 중지는 다릅니다. 학습을 멈추려면 화면의 ‘운용 중지’를 누르세요. 전원 종료·절전·인터넷 중단 중에는 정상 운용을 보장하지 않습니다.
++
++학습 감시 프로세스는 확인된 치명 CUDA 오류가 발생하면 마지막 저장 가중치로 새 학습 프로세스를 실행합니다. 화면에 복구 대기와 재실행 상태를 표시하고, 사용자 중지 뒤에는 재시작하지 않습니다. 전원 종료나 모든 종류의 하드웨어 오류까지 자동 복구하는 기능은 아닙니다.
++
++모의 원금은 원화 100 만 원입니다.
++
++달러로 환전한 기존 현금과 환전 기록을 그대로 사용합니다.
++
++사용자의 실제 보유와 토스 계좌는 연결하지 않습니다.
++
++기본 매매 수수료 0.1%, 공개 기본 환전·SEC 비용 가정이며 실제 토스의 호가·환율·배당 지급 일·세금·결제 전체와 같지는 않습니다.
++
++비용 정책은 2027년 전환 전에 다시 확인해야 합니다.
++
++‘보유·거래’에서 현재 보유 종목·수량·평균 매입가·원화 원가·평가·손익을 확인합니다. 주문 대기와 실제 모의 체결을 구분하며 환전은 별도 표에 표시합니다. ETF 거래 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. 아직 체결이 없으면 보유와 거래는 0건으로 표시됩니다.
++
++자동 매매 후보는 QQQM·SCHG·SPYM·VTI·VEA·VWO·BND·IEF·TLT·SGOV·GLD·XLK·XLF·XLV·XLE입니다.
++
++모델 예측·비용·현금 제약으로 선택합니다.
++
++모든 상장 ETF 또는 토스 지원 전 종목을 검증한 목록은 아닙니다.
++
++차입·공매도·레버리지 ETF는 사용하지 않습니다.
++
++학습을 계속해도 매번 거래할 필요는 없습니다.
++
++학습 자료는 무료 완결 일봉입니다.
++
++실제 운용의 모의 체결에는 주문 뒤 시작한 정규 장 완결 1분봉을 사용하며 최대 20분 지연을 허용합니다.
++
++현재 정규 장이어야하고 시세가 없거나 오래됐으면 개별 주문을 대기합니다.
++
++과거 시가로 소급 체결하지 않습니다.
++
++화면의 1초 상태 확인은 무료 초 단위 실시간 시세를 뜻하지 않습니다.
++
++백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율과 전체 정밀도는 원값 보기에서 확인합니다.
++
++원값 스냅샷은 직접 갱신하고 저장 결과는 바꾸지 않습니다.
++
++반올림된 100.0%와 실제 원비율 1을 구분합니다.
++
++과거 비교 수익과 가정 시나리오는 현재 모의 계좌 수익과 다릅니다.
++
++수익 우위나 실거래 검증 완료를 의미하지 않습니다.
++
++키보드 메뉴·버튼·입력 이동, 표 가로 스크롤, 다크·라이트와 화면 모션 정지·재생을 제공합니다. 전체 마우스 오버·200% 확대·운영체제 모션 축소·전체 터치 조합은 미검증 범위입니다.
++
++프로그램·일반 문서만 GitHub에 공개합니다. 시세 원본·학습 가중치·모의 원장·인증 정보·개인 지침은 로컬에 보관합니다.
++
++</details>
++
++
++## 현재 실행 경로
++
++**현재 기준:** 실험·운용 프로젝트는 6차입니다. 디자인 7차의 최신 Astryx 화면을 6차/web에 실제 교체했으며 기본 주소는 http://127.0.0.1:8879/ 입니다. 7차 화면 서버는 이전 디자인 검토 이력이며 기본 실행 경로가 아닙니다.
++
++| 구분 | 통합 후 동작 |
++| --- | --- |
++| 실행 | 최종/대시보드 실행.cmd → 6차/server.py → 8879 |
++| 화면 | 6차/web의 Astryx CSS·Rust 생성 테마·44px 조작부·라이트/다크 |
++| 상태·작업 요청 | 같은 6차 서버의 기존 API로 직접 연결, 7차 프록시 의존 없음 |
++| 데이터·모델 | 기존 1차 실행 환경·비공개 계좌·체크포인트 유지 |
++| 실행 중인 작업 | 화면 교체를 위해 서버·학습을 중단하거나 재시작하지 않음 |
++| 검사 | 동일 화면의 기존 독립 검사 재사용, 6차 제공 파일·실행 연결만 추가 확인 |
++
++[현재 6차 사용 안내](../6차/사용%20안내.md)
++
++</details>
