@@ -1,14 +1,11 @@
 <!-- ky-reader:start -->
-<p align="center"><img src="assets/ky/mark.svg" alt="" width="54"/></p>
 <a name="etf-project"></a>
-<h1 align="center" id="project-title">ETF Project</h1>
-<p align="center">시계열 모델의 추가 학습과 원화 기준 모의투자 흐름을 연결합니다.</p>
-<p align="center"><a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="en/README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=ETF-Project"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="assets/ky/rule.svg" alt="" width="560"/></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/ky/mark-static.svg"><img src="assets/ky/mark.svg" width="34" alt="" /></picture></p>
+<h1 id="project-title">ETF Project</h1>
+<p>시계열 모델의 추가 학습과 원화 기준 모의투자 흐름을 연결합니다.</p>
+<p><a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=ETF-Project">웹에서 보기 ↗</a></p>
+<p><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5 · Expert</a></p>
 <!-- ky-reader:end -->
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 현재 구성
 
@@ -23,11 +20,7 @@
 
 **실계좌 주문은 연결하지 않습니다.** 화면 변경은 수익 우위나 학습 개선의 근거가 아닙니다.
 
-
-
 <!-- project-levels:start -->
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 읽는 수준 선택
 
@@ -42,12 +35,9 @@
 모든 안내는 같은 프로젝트와 전체 차수를 다룹니다. 기존 상세 본문은 아래에 계속 보존합니다.
 <!-- project-levels:end -->
 
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 8차 · 손실 진단과 전진 비교
 
-**8차는 원래 모의계좌의 손실을 환율·환전 비용·매매 비용·가격 변화로 나누고, 같은 자금·보유로 시작하는 네 가지 규칙을 앞으로 비교합니다.**
+8차는 원래 모의계좌의 손실을 환율·환전 비용·매매 비용·가격 변화로 나누고, 같은 자금·보유로 시작하는 네 가지 규칙을 앞으로 비교합니다.
 
 운영 엔진과 GPU 학습은 기존 6차이며 화면 주소도 8879입니다. 비교 계좌는 8차/work에만 저장합니다.
 
@@ -59,8 +49,6 @@
 | **보유 유지** | 시작 보유 수량 유지, 분할·분배금 반영 | 같은 시점의 단순 보유 기준 |
 
 [사용 안내](8차/사용%20안내.md) · [상세](8차/docs/8차%20상세.md) · [전체 차수](8차/docs/REVISION_INDEX.md) · [전체 비교](8차/docs/8차%20전체%20비교.md)
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 6차 당시 화면 통합 기록
 
@@ -74,8 +62,6 @@
 | **검사** | 동일 화면의 기존 독립 검사 재사용, 6차 제공 파일·실행 연결만 추가 확인 |
 
 [현재 사용 안내](6차/사용%20안내.md) · [화면 통합 비교](6차/docs/화면%20통합%20비교.md) · [7차 디자인 이력](7차/docs/차수설명.md)
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 6차 운영 예측 분리
 
@@ -91,13 +77,11 @@
 
 [전체 차수 목차](6차/docs/REVISION_INDEX.md) · [6차 상세](6차/docs/6차%20상세.md) · [전체 비교](6차/docs/6차%20전체%20비교.md)
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 5차 당시 준비 기록
 
 [5차를 포함한 전체 차수 목차](5차/docs/REVISION_INDEX.md) · [5차 상세](5차/docs/5차%20상세.md)
 
-**5차는 신규 관측 별 제한 학습과 저장 전 검증을 구현한 변경 본입니다. 5차 실행 전환은 완료되지 않았고 GPU 추가 학습과 독립 미래 성과·과적합 완전 방지는 입증되지 않았습니다.**
+5차는 신규 관측 별 제한 학습과 저장 전 검증을 구현한 변경 본입니다. 5차 실행 전환은 완료되지 않았고 GPU 추가 학습과 독립 미래 성과·과적합 완전 방지는 입증되지 않았습니다.
 
 아래 4차 문서와 기록은 이전 상태로 보존합니다.
 
@@ -126,8 +110,6 @@
 
 과적합을 완전히 막거나 이미 과적합된 모델을 자동 치료한다고 보장하지 않으며 수익도 보장하지 않습니다.
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 기존 공개 안내
 
 <a name="-etf-project"></a>
@@ -135,8 +117,6 @@
 **아래 4~5차 설명은 각 차수 작성 당시의 기록입니다.**
 
 현재 실행은 위 6차 안내를 따릅니다.
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 이전 4차 프로젝트 기록
 
@@ -146,20 +126,15 @@
 
 실제 보유와 토스 계좌는 연결하지 않습니다.
 
-
-
-
 **기술 분류:** 시계열 예측 · 추가 학습 · 장기투자 모의운용 · 로컬 대시보드
 
 [자료와 체결 범위](3차/docs/자료와%20모의체결%20범위.md) · [전체 차수](4차/docs/REVISION_INDEX.md) · [변경 기록](4차/변경기록.md)
 
 <a name="️-실행"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실행
 
-**5차 준비 본은 1차 전용 환경·비공개 저장소를 사용하도록 구성했습니다. 5차 실행 전환은 완료되지 않았습니다.**
+5차 준비 본은 1차 전용 환경·비공개 저장소를 사용하도록 구성했습니다. 5차 실행 전환은 완료되지 않았습니다.
 
 공개 코드에는 가중치와 실행 환경을 포함하지 않습니다.
 
@@ -168,8 +143,6 @@
 - 중지·재개와 비용 재현 범위는 [사용 안내](4차/사용%20안내.md)에서 확인합니다.
 
 <a name="️-전체-차수"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 전체 차수
 
@@ -190,11 +163,9 @@
 
 <a name="-보유와-거래"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 보유와 거래
 
-**화면은 현재 보유 ETF·수량·평균 매입가·원화 원가와 평가·미실현 손익을 보여 줍니다.**
+화면은 현재 보유 ETF·수량·평균 매입가·원화 원가와 평가·미실현 손익을 보여 줍니다.
 
 대기 주문과 체결 내역을 구분하고 체결 내역은 매수·매도 필터와 페이지 이동으로 전체 기록을 읽습니다. 환전은 별도 내역입니다. 새 관측을 확보하기 전에는 거래가 0건일 수 있습니다.
 
@@ -207,8 +178,6 @@
 무료 데이터 부재는 대기로 표시합니다. 화면의 1초 상태 갱신은 실시간 초 단위 시세를 뜻하지 않습니다.
 
 <a name="-이어-학습과-성과-해석"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 이어 학습과 성과 해석
 
@@ -236,21 +205,17 @@
 
 <a name="-수치와-원값"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 수치와 원값
 
-**백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율·전체 정밀도를 펼쳐 확인합니다.**
+백분율 요약은 소수 첫째 자리로 반올림하며 저장 원비율·전체 정밀도를 펼쳐 확인합니다.
 
 반올림된 100.0%와 실제 모든 정답을 구분합니다. 원값 스냅샷은 직접 갱신하고 원본 결과를 표시 목적으로 바꾸지 않습니다. 1·2차의 이전 표시 방식은 역사적 문서에 보존합니다.
 
 <a name="-비용과-공개-범위"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 비용과 공개 범위
 
-**토스 기본 매매 수수료 0.1%와 공개 기본 환전·SEC 비용 가정을 반영합니다.**
+토스 기본 매매 수수료 0.1%와 공개 기본 환전·SEC 비용 가정을 반영합니다.
 
 실제 거래 가능 종목·호가·결제·배당 지급일·환율·세금 전체와 같지는 않습니다. 실제 토스 주문을 전송하지 않습니다. 시세 원본·가중치·모의 원장·인증정보·개인 지침·운영 기록은 공개에서 제외합니다.
 

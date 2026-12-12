@@ -1,8 +1,5 @@
 # ETF 9차 · 현재 화면과 제어 / Current dashboard and controls
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 | 구분 / Area | 변경 / Change | 경계 / Boundary |
 | :--- | :--- | :--- |
 | **현재 구성 / Roles** | 9차 화면·제어, 6차 운용, 8차 비교 / Dashboard 9, engine 6, comparison 8 | 기존 연구 작업 유지 / Existing research preserved |

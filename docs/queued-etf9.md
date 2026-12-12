@@ -1,7 +1,7 @@
 # ETF 9차 예약 / Revision 9 publication queue
 
 | 항목 / Item | 내용 / Detail |
-|---|---|
+| :--- | :--- |
 | 배정 / Allocation | 2026-12-03 슬롯 6, 기존 1–5 보존 / Slot 6; preserve slots 1–5 |
 | 일정 / Schedule | 한국 시간 09:00, 실패 시 10:00 / KST 09:00; retry 10:00 |
 | 등록 시점 / Registration | 오늘 09·10시 정규 실행 이후 등록. 당일 정상 workflow 재시도 대상 / Registered after today’s 09:00 and 10:00 runs; eligible for an explicit normal workflow retry today |

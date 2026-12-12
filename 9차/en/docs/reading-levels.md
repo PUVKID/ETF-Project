@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../../en/README.md"><img src="../../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="reading-levels.md">한국어</a> &nbsp; · &nbsp; <a href="../../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=ETF-Project&amp;view=doc&amp;file=9%EC%B0%A8%2Fen%2Fdocs%2Freading-levels.md"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="../../../en/docs/levels/level1.md"><img src="../../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="../../../en/docs/levels/level2.md"><img src="../../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="../../../en/docs/levels/level3.md"><img src="../../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="../../../en/docs/levels/level4.md"><img src="../../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="../../../en/docs/levels/level5.md"><img src="../../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="reading-levels.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=ETF-Project&amp;view=doc&amp;file=9%EC%B0%A8%2Fen%2Fdocs%2Freading-levels.md">Open explorer ↗</a></p>
+<p><a href="../../../en/docs/levels/level1.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level2.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level3.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level4.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level5.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 9 · Reading levels
@@ -11,8 +10,6 @@
 [LEVEL 1 - Beginner](#level-1) · [LEVEL 2 - Explorer](#level-2) · [LEVEL 3 - Practitioner](#level-3) · [LEVEL 4 - Advanced](#level-4) · [LEVEL 5 - Expert](#level-5)
 
 <a id="level-1"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -40,11 +37,9 @@ Saved weights are learned numbers, not every calculation held in memory.
 
 <a id="level-2"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
-**Follow collection → accepted-model forecasting → bounded training → validation → paper operation in revision 6.**
+Follow collection → accepted-model forecasting → bounded training → validation → paper operation in revision 6.
 
 Revision 8 observes separate fixed comparison rules.
 
@@ -68,11 +63,9 @@ Revision 9 reads their state and forwards guarded control requests, so observati
 
 <a id="level-3"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 3 - Practitioner
 
-**Open the final-folder dashboard launcher and check port 8879, connection state, data timestamp and training state before using controls.**
+Open the final-folder dashboard launcher and check port 8879, connection state, data timestamp and training state before using controls.
 
 Read confirmation dialogs. After a failed query, wait for fresh observations instead of repeatedly submitting commands.
 
@@ -94,11 +87,9 @@ Read confirmation dialogs. After a failed query, wait for fresh observations ins
 
 <a id="level-4"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 4 - Advanced
 
-**Review server.py, controls.py, recovery.py and web assets separately.**
+Review server.py, controls.py, recovery.py and web assets separately.
 
 The server loads revision 6 read functions under a separate module name.
 
@@ -122,11 +113,9 @@ Controls bind requests to owned process identity; recovery.py is an isolated lib
 
 <a id="level-5"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert
 
-**Audit ownership and state transitions before interpreting results.**
+Audit ownership and state transitions before interpreting results.
 
 A fingerprint binds sorted owned PIDs, creation times and scripts. Reject changed instances, duplicate commands and stale observations.
 
@@ -147,4 +136,3 @@ Persist stop intent before releasing suspended memory. No profitability, real-br
 | **Validation and outcomes** | Separate control regression, isolated boundaries, HTTP/Origin, actual isolated processes, UI contracts, full-diff reconstruction and served-byte/source preservation.<br>Revision 8 uses equal starting holdings/cash/exchange rate and fixed cost assumptions. | Regression success does not prove improved returns.<br>Compare period, costs, drawdown and excess over holding without automatically promoting the original account policy. Rendering, brokerage fills, full learning recovery and repository remote/queue completion require separate verification. |
 
 [한국어 · LEVEL 5](../../docs/읽기안내/레벨5.md) · [Project · same level](../../../docs/읽기안내/레벨5.md) · [Profile · same level](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨5.md) · [Full comparison](../../docs/9차%20전체%20비교.md)
-

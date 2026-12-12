@@ -1,14 +1,13 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../en/README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=ETF-Project&amp;view=doc&amp;file=9%EC%B0%A8%2Fen%2FREADME.md"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="../../en/docs/levels/level1.md"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="../../en/docs/levels/level2.md"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="../../en/docs/levels/level3.md"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="../../en/docs/levels/level4.md"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="../../en/docs/levels/level5.md"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=ETF-Project&amp;view=doc&amp;file=9%EC%B0%A8%2Fen%2FREADME.md">Open explorer ↗</a></p>
+<p><a href="../../en/docs/levels/level1.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../../en/docs/levels/level2.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../../en/docs/levels/level3.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../../en/docs/levels/level4.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../../en/docs/levels/level5.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <h1 align="center">ETF Project · Revision 9</h1>
 
 <p align="center"><a href="../README.md">한국어</a> · <b>English</b></p>
 
-**A current dashboard and guarded controls for the existing paper-trading engine.**
+A current dashboard and guarded controls for the existing paper-trading engine.
 
 | Component | Responsibility | Boundary |
 | :--- | :--- | :--- |
@@ -18,8 +17,6 @@
 | **Final launcher** | Opens the current dashboard | User STOP remains in force |
 
 [LEVEL 1 - Beginner](docs/reading-levels.md#level-1) · [LEVEL 2 - Explorer](docs/reading-levels.md#level-2) · [LEVEL 3 - Practitioner](docs/reading-levels.md#level-3) · [LEVEL 4 - Advanced](docs/reading-levels.md#level-4) · [LEVEL 5 - Expert](docs/reading-levels.md#level-5)
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## What changed
 
@@ -31,8 +28,6 @@
 | **Charts** | Real point cards, keyboard/touch access and scrollable tables | Historical policy index is not original-account realized profit |
 | **Controls** | Identity-bound pause, same-run resume and cooperative stop | Pause does not guarantee collection I/O completion |
 | **Recovery** | Isolated strict library checks and completed-weight reuse | Chronos mid-optimizer adapter is not applied; fit/restore counts uninstrumented |
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Start and inspect
 

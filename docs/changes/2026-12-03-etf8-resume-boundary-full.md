@@ -1,8 +1,5 @@
 # Full comparison
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 **Baseline**: `2fbdf8ce2b8c522755e14f67e30260f6d7ae679a`. This comparison file itself is excluded.
 
 ~~~~~diff
