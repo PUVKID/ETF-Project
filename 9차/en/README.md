@@ -11,24 +11,28 @@
 **A current dashboard and guarded controls for the existing paper-trading engine.**
 
 | Component | Responsibility | Boundary |
-|---|---|---|
+| :--- | :--- | :--- |
 | **Revision 9** | Port 8879 dashboard, status and controls | Opening the screen does not start research |
-| Revision 6 | Collection, training and paper operation | Existing worker and completed weights retained |
-| Revision 8 | Separate forward comparison | Fixed rules, same starting cash and holdings |
-| Final launcher | Opens the current dashboard | User STOP remains in force |
+| **Revision 6** | Collection, training and paper operation | Existing worker and completed weights retained |
+| **Revision 8** | Separate forward comparison | Fixed rules, same starting cash and holdings |
+| **Final launcher** | Opens the current dashboard | User STOP remains in force |
 
 [LEVEL 1 - Beginner](docs/reading-levels.md#level-1) · [LEVEL 2 - Explorer](docs/reading-levels.md#level-2) · [LEVEL 3 - Practitioner](docs/reading-levels.md#level-3) · [LEVEL 4 - Advanced](docs/reading-levels.md#level-4) · [LEVEL 5 - Expert](docs/reading-levels.md#level-5)
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## What changed
 
 | Area | Behavior | Limit |
-|---|---|---|
-| Layout | Shared revision 12 typography, header and in-content navigation | Actual browser light/dark/mobile rendering remains unverified |
-| Progress | Observed training steps, free capacity and four stage states | No invented overall progress or missing denominators |
-| Time | Remaining-time range after enough observed progress | Disabled for waiting, stop, pause, errors and stale data |
-| Charts | Real point cards, keyboard/touch access and scrollable tables | Historical policy index is not original-account realized profit |
-| Controls | Identity-bound pause, same-run resume and cooperative stop | Pause does not guarantee collection I/O completion |
-| Recovery | Isolated strict library checks and completed-weight reuse | Chronos mid-optimizer adapter is not applied; fit/restore counts uninstrumented |
+| :---: | :--- | :--- |
+| **Layout** | Shared revision 12 typography, header and in-content navigation | Actual browser light/dark/mobile rendering remains unverified |
+| **Progress** | Observed training steps, free capacity and four stage states | No invented overall progress or missing denominators |
+| **Time** | Remaining-time range after enough observed progress | Disabled for waiting, stop, pause, errors and stale data |
+| **Charts** | Real point cards, keyboard/touch access and scrollable tables | Historical policy index is not original-account realized profit |
+| **Controls** | Identity-bound pause, same-run resume and cooperative stop | Pause does not guarantee collection I/O completion |
+| **Recovery** | Isolated strict library checks and completed-weight reuse | Chronos mid-optimizer adapter is not applied; fit/restore counts uninstrumented |
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Start and inspect
 

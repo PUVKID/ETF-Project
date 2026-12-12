@@ -5,19 +5,20 @@
 <!-- ky-reader:end -->
 
 <a name="-관측값을-그대로-확인하는-장기투자-대시보드"></a>
+
 # 관측값을 확인하는 장기투자 대시보드
 
 <!-- user-levels:start -->
 <details>
-<summary>읽기 수준 선택</summary>
+<summary><strong>읽기 수준 선택</strong></summary>
 
 | 레벨 | 읽는 목적 |
-| --- | --- |
-| [LEVEL 1 - Beginner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) | 목적과 입력·출력을 쉬운 말로 이해하기 |
-| [LEVEL 2 - Explorer](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) | 주요 기능과 전체 처리 흐름 살펴보기 |
-| [LEVEL 3 - Practitioner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) | 설정·실행 순서와 결과 확인하기 |
-| [LEVEL 4 - Advanced](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) | 구현 선택과 조건·한계 비교하기 |
-| [LEVEL 5 - Expert](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md) | 세부 근거와 재현 조건 검토하기 |
+| :---: | :--- |
+| **[LEVEL 1 - Beginner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)** | 목적과 입력·출력을 쉬운 말로 이해하기 |
+| **[LEVEL 2 - Explorer](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)** | 주요 기능과 전체 처리 흐름 살펴보기 |
+| **[LEVEL 3 - Practitioner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)** | 설정·실행 순서와 결과 확인하기 |
+| **[LEVEL 4 - Advanced](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)** | 구현 선택과 조건·한계 비교하기 |
+| **[LEVEL 5 - Expert](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)** | 세부 근거와 재현 조건 검토하기 |
 
 </details>
 <!-- user-levels:end -->
@@ -29,11 +30,15 @@
 2차 서버는 `../1차/src`의 기존 엔진을 사용하며, 가중치·원장·환경도 1차에 그대로 보관합니다.  
 2차는 화면과 서버 진입 점의 후속 차수이며 새 모델 학습 실험을 뜻하지 않습니다.
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실행
 
 프로젝트 전체 폴더 구조를 유지한 상태에서 [최종 실행 파일](../최종/대시보드%20실행.cmd)을 실행합니다.  
 기존 학습 작업이 실행 중이면 중복 학습을 시작하지 않습니다.  
 같은 포트의 기존 서버가 있으면 실행 전에 현재 서버를 확인해야 합니다.
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 바뀐 동작
 
