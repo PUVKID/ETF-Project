@@ -26,6 +26,8 @@ The archive records 20 training steps on an RTX 4090 and saves the resulting wei
 
 Read the saved metrics alongside their denominator. MAPE is relative prediction error, where a smaller value indicates lower prediction error on the observed sample.
 
+The [SEC notice SR-FINRA-2026-021](https://www.sec.gov/rules-regulations/self-regulatory-organization-rulemaking/sr-finra-2026-021) records FINRA’s TAF pause for eligible transactions from October 1 through December 31, 2026, with assessment resuming for January 1, 2027 transactions. Check the applicable rule and the broker’s charges separately for the trading dates used in the simulation.
+
 [Same level in Korean](../../../1%EC%B0%A8/docs/1%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-3) · [Next: revision 2](revision-2.md#user-content-reading-level-3)
 
 <a id="reading-level-4"></a>
