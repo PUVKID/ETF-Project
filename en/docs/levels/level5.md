@@ -14,6 +14,17 @@ Compare against a fixed baseline.
 
 [Full project guide](../../README.md) · [Korean level 5](../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
+## Keep forecasting and paper-account evidence distinct
+
+| Record | What it supports |
+| --- | --- |
+| Fixed validation scores | The selected metrics on the three checked instruments. Repeated selection can still specialize to that sample. |
+| Paper ledger | Simulated behavior under stated fill, cash and price assumptions. |
+| Revision 8 prospective comparison | A separate forward record from matched starting conditions. It does not auto-select a strategy for the original account. |
+| Dashboard evidence | Observed interface and control behavior, separate from forecasting accuracy or investment returns. |
+
+The five-basis-point assumption is not a measured spread. Interpret excess return and drawdown using the observed marks and policy in the matching record.
+
 ## Revisions at this reading level
 
 | Revision | Focus |

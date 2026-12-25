@@ -8,11 +8,17 @@
 
 # ETF Simulation · Level 4 — Advanced
 
-Keep continued training separate from live forecasting.
+Keep additional training separate from operational forecasting.
 
 Check which checkpoint and cutoff were available for each decision.
 
 [Full project guide](../../README.md) · [Korean level 4](../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
+
+## Trace model acceptance and execution separately
+
+The revision 5 acceptance check compares pre- and post-update MAE and MAPE on fixed validation data for the first three ETFs. A prepared training route and a saved accepted model have different evidence. The revision 5 record does not report that its GPU update ran.
+
+Revision 6 retains freshness, cash, regular-session and duplicate-fill checks and uses the first allocation signal for a date. Revision 9 is a dashboard and guarded controls for that engine. Opening the dashboard does not start research or replace the validated model.
 
 ## Revisions at this reading level
 

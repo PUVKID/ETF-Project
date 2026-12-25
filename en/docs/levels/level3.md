@@ -16,6 +16,13 @@ Pick a date and trace available observations, forecast time, simulated execution
 
 </div>
 
+## Check a result using the right window
+
+1. Locate the revision and decide whether the record concerns fixed evaluation, operational paper results, or the separate prospective comparison.
+2. Compare signal and fill deadlines using the recorded market session. Revision 3 requires a completed regular-session one-minute bar beginning after the paper order, within its documented 20-minute delay limit.
+3. In revision 8, compare the strategies with matching starting accounts, observations and costs. Its five-basis-point adverse price adjustment per side is an assumption.
+4. Report the measurement date and which account record supplied the result. Do not add the backtest and forward returns together.
+
 ## Revisions at this reading level
 
 | Revision | Focus |

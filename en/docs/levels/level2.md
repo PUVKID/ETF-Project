@@ -14,6 +14,17 @@ The trading rules decide whether that forecast leads to a simulated position.
 
 [Full project guide](../../README.md) · [Korean level 2](../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
 
+## Follow a forecast to the simulated ledger
+
+| Stage | What to inspect |
+| --- | --- |
+| Forecast | The last accepted saved model and the latest completed daily observations it can use. |
+| Allocation | The common signal date and the portfolio constraints in the policy revision. |
+| Pending order | The simulated decision, before any accepted market observation. |
+| Fill | The completed, eligible regular-session bar for the documented revision 3 rule. |
+
+In revision 6, skipping or rejecting an additional fit leaves the last accepted model available for operational forecasting. A dashboard refresh and a new model fit are different events.
+
 ## Revisions at this reading level
 
 | Revision | Focus |

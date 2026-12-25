@@ -14,6 +14,12 @@ A price forecast, an order and a holding describe different stages.
 
 [Full project guide](../../README.md) · [Korean level 1](../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
 
+## Read the paper account in order
+
+A forecast estimates a future value. A proposed paper order is a simulated decision. A fill updates the simulated holdings and cash only after the paper execution rules accept it.
+
+Start with the observation date, then check pending orders, fills, holdings and cash. On the revision 9 dashboard, a connected display can show that training is waiting for new data. Revision 6 supplies the operating engine, and revision 8 keeps a separate comparison. No live brokerage orders are connected.
+
 ## Revisions at this reading level
 
 | Revision | Focus |
