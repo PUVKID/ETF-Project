@@ -1,5 +1,5 @@
 <!-- ky-reader:start -->
-<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="revisions.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=ETF-Project&amp;view=doc&amp;file=9%EC%B0%A8%2Fen%2Fdocs%2Frevisions.md">Open explorer ↗</a></p>
+<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="../../docs/REVISION_INDEX.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=ETF-Project&amp;view=doc&amp;file=9%EC%B0%A8%2Fen%2Fdocs%2Frevisions.md">Open explorer ↗</a></p>
 <p><a href="../../../en/docs/levels/level1.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level2.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level3.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level4.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level5.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
