@@ -13,3 +13,17 @@ Chronos-2 produces a forecast from a time series.
 The trading rules decide whether that forecast leads to a simulated position.
 
 [Full project guide](../../README.md) · [Korean level 2](../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
+
+## Revisions at this reading level
+
+| Revision | Focus |
+| --- | --- |
+| [Revision 1](../revisions/revision-1.md#user-content-reading-level-2) | Initial forecasting and evaluation |
+| [Revision 2](../revisions/revision-2.md#user-content-reading-level-2) | Raw values and keyboard controls |
+| [Revision 3](../revisions/revision-3.md#user-content-reading-level-2) | Paper holdings and fill rules |
+| [Revision 4](../revisions/revision-4.md#user-content-reading-level-2) | Available history and fixed evaluation windows |
+| [Revision 5](../revisions/revision-5.md#user-content-reading-level-2) | Guarded additional training |
+| [Revision 6](../revisions/revision-6.md#user-content-reading-level-2) | Operational forecasts without a new fit |
+| [Revision 7](../revisions/revision-7.md#user-content-reading-level-2) | Astryx design and Rust themes |
+| [Revision 8](../revisions/revision-8.md#user-content-reading-level-2) | Loss attribution and prospective comparison |
+| [Revision 9](../../../9%EC%B0%A8/en/docs/reading-levels.md#user-content-level-2) | Dashboard and guarded controls |

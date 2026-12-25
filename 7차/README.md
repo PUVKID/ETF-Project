@@ -1,4 +1,4 @@
-> 디자인 이력 안내: 최신 화면은 현재 운용 6차에 통합되었습니다. 아래 8880·프록시 설명은 당시 이력이며 현재 기본 실행은 [6차 안내](../6차/사용%20안내.md)의 8879입니다.
+> **디자인 이력:** 8880은 7차 당시 디자인 검토 서버였습니다. 현행 8879 화면과 실행 제어는 [9차 안내](../9차/README.md)에서 설명합니다. 연구와 모의운용 엔진은 6차입니다.
 
 # ETF 장기투자 모의운용 · 7차
 
@@ -6,7 +6,7 @@
 
 [프로젝트 개요](../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=ETF-Project&view=doc&file=7%EC%B0%A8%2FREADME.md)
 
-[English overview](../en/README.md) · [LEVEL 1](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [LEVEL 2](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [LEVEL 3](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [LEVEL 4](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [LEVEL 5](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
+[English · this revision](../en/docs/revisions/revision-7.md) · [레벨 1 입문](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1) · [레벨 2 초급](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2) · [레벨 3 중급](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3) · [레벨 4 고급](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4) · [레벨 5 전문가](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 <!-- portfolio-doc-nav:end -->
 
@@ -64,6 +64,6 @@
 
 위 API 200 기록은 11월 25일 당시 확인이며 현재 연결 성공을 뜻하지 않습니다.
 
-[LEVEL 1](../docs/읽기안내/레벨1.md) · [LEVEL 2](../docs/읽기안내/레벨2.md) · [LEVEL 3](../docs/읽기안내/레벨3.md) · [LEVEL 4](../docs/읽기안내/레벨4.md) · [LEVEL 5](../docs/읽기안내/레벨5.md)
+[LEVEL 1](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1) · [LEVEL 2](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2) · [LEVEL 3](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3) · [LEVEL 4](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4) · [LEVEL 5](docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 [사용·재현 안내](사용%20안내.md) · [전체 차수](docs/REVISION_INDEX.md) · [공개 전체 비교](docs/7차%20전체%20비교.md)

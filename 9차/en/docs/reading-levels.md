@@ -1,5 +1,5 @@
 <!-- ky-reader:start -->
-<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="reading-levels.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=ETF-Project&amp;view=doc&amp;file=9%EC%B0%A8%2Fen%2Fdocs%2Freading-levels.md">Open explorer ↗</a></p>
+<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="../../docs/9%EC%B0%A8%20%EC%83%81%EC%84%B8.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=ETF-Project&amp;view=doc&amp;file=9%EC%B0%A8%2Fen%2Fdocs%2Freading-levels.md">Open explorer ↗</a></p>
 <p><a href="../../../en/docs/levels/level1.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level2.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level3.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level4.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../../../en/docs/levels/level5.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
@@ -12,6 +12,8 @@
 <a id="level-1"></a>
 
 ## LEVEL 1 - Beginner
+
+[Previous: revision 8](../../../en/docs/revisions/revision-8.md#user-content-reading-level-1) · [Same level in Korean](../../docs/9%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-1)
 
 **Read the dashboard as an instrument panel.**
 
@@ -39,6 +41,8 @@ Saved weights are learned numbers, not every calculation held in memory.
 
 ## LEVEL 2 - Explorer
 
+[Previous: revision 8](../../../en/docs/revisions/revision-8.md#user-content-reading-level-2) · [Same level in Korean](../../docs/9%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-2)
+
 Follow collection → accepted-model forecasting → bounded training → validation → paper operation in revision 6.
 
 Revision 8 observes separate fixed comparison rules.
@@ -65,6 +69,8 @@ Revision 9 reads their state and forwards guarded control requests, so observati
 
 ## LEVEL 3 - Practitioner
 
+[Previous: revision 8](../../../en/docs/revisions/revision-8.md#user-content-reading-level-3) · [Same level in Korean](../../docs/9%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-3)
+
 Open the final-folder dashboard launcher and check port 8879, connection state, data timestamp and training state before using controls.
 
 Read confirmation dialogs. After a failed query, wait for fresh observations instead of repeatedly submitting commands.
@@ -88,6 +94,8 @@ Read confirmation dialogs. After a failed query, wait for fresh observations ins
 <a id="level-4"></a>
 
 ## LEVEL 4 - Advanced
+
+[Previous: revision 8](../../../en/docs/revisions/revision-8.md#user-content-reading-level-4) · [Same level in Korean](../../docs/9%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-4)
 
 Review server.py, controls.py, recovery.py and web assets separately.
 
@@ -114,6 +122,8 @@ Controls bind requests to owned process identity; recovery.py is an isolated lib
 <a id="level-5"></a>
 
 ## LEVEL 5 - Expert
+
+[Previous: revision 8](../../../en/docs/revisions/revision-8.md#user-content-reading-level-5) · [Same level in Korean](../../docs/9%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-5)
 
 Audit ownership and state transitions before interpreting results.
 

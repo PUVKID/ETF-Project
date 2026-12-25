@@ -168,14 +168,14 @@ Switching operation to revision 5 was not completed. Public code does not includ
 
 | Revision | Main change | Materials |
 | :---: | :--- | :--- |
-| **1** | Initial training and evaluation | [Folder (Korean source)](../1차) · [Details (Korean source)](../1차/docs/1차%20상세.md) · [Initially added files (Korean source)](../1차/docs/1차%20전체%20비교.md) |
-| **2** | Numeric display and controls | [Folder (Korean source)](../2차) · [Details (Korean source)](../2차/docs/2차%20상세.md) · [Comparison with previous revision (Korean source)](../2차/docs/2차%20전체%20비교.md) |
-| **3** | Holdings and automated trading | [Folder (Korean source)](../3차) · [Details (Korean source)](../3차/docs/3차%20상세.md) · [Comparison with previous revision (Korean source)](../3차/docs/3차%20전체%20비교.md) |
-| **4** | Training on all available history | [Folder (Korean source)](../4차) · [Details (Korean source)](../4차/docs/4차%20상세.md) · [Comparison with previous revision (Korean source)](../4차/docs/4차%20전체%20비교.md) |
-| **5** | Training protection per new observation | [Folder (Korean source)](../5차) · [Details (Korean source)](../5차/docs/5차%20상세.md) · [Comparison with previous revision (Korean source)](../5차/docs/5차%20전체%20비교.md) |
-| **6** | Separating operational forecasting and training | [Folder (Korean source)](../6차) · [Details (Korean source)](../6차/docs/6차%20상세.md) · [Comparison with previous revision (Korean source)](../6차/docs/6차%20전체%20비교.md) |
-| **7** | Astryx dashboard and Rust-generated themes | [Folder (Korean source)](../7차) · [Details (Korean source)](../7차/docs/차수설명.md) · [Comparison with previous revision (Korean source)](../7차/docs/7차%20전체%20비교.md) |
-| **8** | Loss attribution and prospective comparison | [Folder](../8차/) · [Details, Korean](../8차/docs/8차%20상세.md) · [Full comparison](../8차/docs/8차%20전체%20비교.md) |
+| **1** | Initial training and evaluation | [Folder (Korean source)](../1차) · [English reading guide](docs/revisions/revision-1.md) · [Korean details](../1차/docs/1차%20상세.md) · [Initially added files (Korean source)](../1차/docs/1차%20전체%20비교.md) |
+| **2** | Numeric display and controls | [Folder (Korean source)](../2차) · [English reading guide](docs/revisions/revision-2.md) · [Korean details](../2차/docs/2차%20상세.md) · [Comparison with previous revision (Korean source)](../2차/docs/2차%20전체%20비교.md) |
+| **3** | Holdings and automated paper trading | [Folder (Korean source)](../3차) · [English reading guide](docs/revisions/revision-3.md) · [Korean details](../3차/docs/3차%20상세.md) · [Comparison with previous revision (Korean source)](../3차/docs/3차%20전체%20비교.md) |
+| **4** | Available history with fixed holdout windows | [Folder (Korean source)](../4차) · [English reading guide](docs/revisions/revision-4.md) · [Korean details](../4차/docs/4차%20상세.md) · [Comparison with previous revision (Korean source)](../4차/docs/4차%20전체%20비교.md) |
+| **5** | Training protection per new observation | [Folder (Korean source)](../5차) · [English reading guide](docs/revisions/revision-5.md) · [Korean details](../5차/docs/5차%20상세.md) · [Comparison with previous revision (Korean source)](../5차/docs/5차%20전체%20비교.md) |
+| **6** | Separating operational forecasting and training | [Folder (Korean source)](../6차) · [English reading guide](docs/revisions/revision-6.md) · [Korean details](../6차/docs/6차%20상세.md) · [Comparison with previous revision (Korean source)](../6차/docs/6차%20전체%20비교.md) |
+| **7** | Astryx dashboard and Rust-generated themes | [Folder (Korean source)](../7차) · [English reading guide](docs/revisions/revision-7.md) · [Korean details](../7차/docs/차수설명.md) · [Comparison with previous revision (Korean source)](../7차/docs/7차%20전체%20비교.md) |
+| **8** | Loss attribution and prospective comparison | [Folder](../8차/) · [English reading guide](docs/revisions/revision-8.md) · [Korean details](../8차/docs/8차%20상세.md) · [Full comparison](../8차/docs/8차%20전체%20비교.md) |
 | **9** | Current dashboard and guarded controls | [Folder](../9차/) · [English guide](../9차/en/README.md) · [Details, Korean](../9차/docs/9차%20상세.md) · [Full integration comparison](../9차/docs/중앙통합비교.md) |
 | **Final** | Runtime and guidance | [Folder (Korean source)](../최종) · [User guide (Korean source)](../최종/사용%20안내.md) · [Current integration comparison](../9차/docs/중앙통합비교.md) · [Historical contents](../3차/docs/최종%20구성.md) |
 
