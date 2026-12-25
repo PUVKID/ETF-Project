@@ -1,6 +1,7 @@
 """Publish reviewed changes in allocated daily slots; no AI calls or empty commits."""
 from __future__ import annotations
 import argparse,base64,datetime as dt,hashlib,json,os,re,subprocess,urllib.request
+import email.utils,math,time,urllib.error
 from pathlib import Path,PurePosixPath
 
 KST=dt.timezone(dt.timedelta(hours=9))
@@ -46,11 +47,60 @@ def due_entries(config,calendar,state,now):
   if x['date']<today:raise ValueError('Expired queue item needs a new daily slot: '+x['id'])
   if now>=when:due.append(x)
  return sorted(due,key=lambda x:lookup[x['id']]['slot'])[:calendar['daily_limit']]
+def has_unpublished_entries(config, state):
+    published = state.get("published", {})
+    if not isinstance(published, dict):
+        raise ValueError("Invalid publication state")
+    entries = config["entries"]
+    if not isinstance(entries, list) or any(
+        not isinstance(entry, dict) or not isinstance(entry.get("id"), str) for entry in entries
+    ):
+        raise ValueError("Invalid publication queue entries")
+    completed_ids = "\n".join(json.dumps(item) for item in published)
+    queued_ids = "\n".join(json.dumps(entry["id"]) for entry in entries)
+    queue_input = f"{completed_ids}\n\n{queued_ids}".encode("utf-8")
+    result = subprocess.run(
+        [os.environ["PUBLICATION_QUEUE_PREFLIGHT"]],
+        input=queue_input, capture_output=True, check=True, timeout=10,
+    ).stdout.strip()
+    if result not in {b"empty", b"pending"}:
+        raise ValueError("Invalid result from local publication queue preflight")
+    return result == b"pending"
+
+def fetch_calendar():
+    url = "https://raw.githubusercontent.com/PUVKID/PUVKID/main/.github/publication-calendar.json"
+    request = urllib.request.Request(url, headers={"User-Agent": "PUVKID-reviewed-publication"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            error.close()
+            if error.code not in {429, 502, 503, 504} or attempt == 2:
+                raise
+            delay = (2, 4)[attempt]
+            retry_after = error.headers.get("Retry-After")
+            if retry_after:
+                try:
+                    minimum = int(retry_after)
+                except ValueError:
+                    try:
+                        retry_at = email.utils.parsedate_to_datetime(retry_after)
+                        minimum = math.ceil((retry_at - dt.datetime.now(dt.timezone.utc)).total_seconds())
+                    except (TypeError, ValueError, OverflowError):
+                        raise error from None
+                if minimum > 30:
+                    raise
+                delay = max(delay, minimum)
+            print(f"Calendar request returned HTTP {error.code}; retrying in {delay}s.", flush=True)
+            time.sleep(delay)
+
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--apply',action='store_true');args=parser.parse_args()
  root=Path.cwd().resolve();config=json.loads((root/'.github/publication-queue.json').read_bytes());statepath=root/'.github/publication-state.json';state=json.loads(statepath.read_bytes())if statepath.exists()else {'published':{}}
- req=urllib.request.Request('https://raw.githubusercontent.com/PUVKID/PUVKID/main/.github/publication-calendar.json',headers={'User-Agent':'PUVKID-reviewed-publication'})
- with urllib.request.urlopen(req,timeout=30)as r:calendar=json.load(r)
+ if not has_unpublished_entries(config, state):
+  print('No unpublished reviewed changes; no calendar request or commit.');return
+ calendar=fetch_calendar()
  now=dt.datetime.now(dt.timezone.utc);entries=due_entries(config,calendar,state,now)
  if not entries:print('No due reviewed changes; no commit.');return
  if os.environ.get('GITHUB_REPOSITORY')!=config['repository']:raise ValueError('Repository mismatch')

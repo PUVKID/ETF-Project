@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/queued-publication.yml'
       - 'scripts/queued_publication.py'
+      - 'scripts/queued_publication_preflight.rs'
       - 'tests/test_queued_publication.py'
 permissions:
   contents: read
@@ -21,7 +22,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: python3 -B -m unittest discover -s tests -p test_queued_publication.py -v
+      - run: |
+          rustc --edition=2021 -O scripts/queued_publication_preflight.rs -o "$RUNNER_TEMP/publication-queue-preflight"
+          PUBLICATION_QUEUE_PREFLIGHT="$RUNNER_TEMP/publication-queue-preflight" python3 -B -m unittest discover -s tests -p test_queued_publication.py -v
   publish:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: test
@@ -37,4 +40,6 @@ jobs:
         env:
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        run: python3 -B scripts/queued_publication.py --apply
+        run: |
+          rustc --edition=2021 -O scripts/queued_publication_preflight.rs -o "$RUNNER_TEMP/publication-queue-preflight"
+          PUBLICATION_QUEUE_PREFLIGHT="$RUNNER_TEMP/publication-queue-preflight" python3 -B scripts/queued_publication.py --apply
