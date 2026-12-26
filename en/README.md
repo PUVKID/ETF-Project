@@ -140,7 +140,7 @@ For current use, read the revision 9 dashboard guide; the research engine remain
 
 This is a local training and paper-operation tool for a long-term investment plan of at least 10 years.
 
-It continually trains the latest weights of one pretrained time-series model, Chronos-2, and automatically selects and trades ETFs in a virtual account that converts KRW 1,000,000 into US dollars.
+Revision 4 can resume fine-tuning Chronos-2 from the last saved weights. The paper account starts with simulated cash of KRW 1,000,000. When a valid market FX quote is available, it simulates conversion to US dollars using the configured spread. ETF fills are simulated when a new quote meets the fill rules.
 
 Actual holdings and a Toss account are not connected.
 
@@ -208,14 +208,14 @@ A paper fill requires a bar that began after the order, belongs to the current r
 
 Historical, after-hours, future, and stale observations are not converted into fills. Missing free data is shown as waiting.
 
-One-second screen-status updates do not mean second-by-second real-time market prices.
+The one-second interval applies to the dashboard status display. Quote collection, forecasts and paper fills follow their own rules.
 
 <a name="-이어-학습과-성과-해석"></a>
 <a id="이어-학습과-성과-해석"></a>
 
 ## Continued training and interpreting performance
 
-The same latest weights of `amazon/chronos-2` are continually updated.
+When fine-tuning starts, revision 4 resumes from the last saved `amazon/chronos-2` weights if they are available.
 
 Models are not competed or selected anew for each round.
 
@@ -233,7 +233,7 @@ The actual available history and training eligibility of short segments must be 
 
 Training for about two months is an operational plan.
 
-Repetition occurs while the PC and local process are running and is affected by power, sleep, internet connectivity, and process interruption.
+Resuming training requires the PC and local process to be running. Power, sleep, internet connectivity and process interruptions can affect that schedule.
 
 Repeated sampling counts are distinct from the number of independent original observations.
 

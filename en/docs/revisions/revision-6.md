@@ -8,7 +8,7 @@
 
 ## LEVEL 1 · Beginner
 
-Operational forecasting can continue using the last accepted saved model when new training is skipped or rejected.
+If an accepted checkpoint is available, forecasts can keep using its saved weights while training waits for new eligible dates or when a proposed update fails validation. An update is rejected if either MAE or MAPE worsens on the same fixed validation observations for the first three ETFs.
 
 [Same level in Korean](../../../6%EC%B0%A8/docs/6%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-1) · [Previous: revision 5](revision-5.md#user-content-reading-level-1) · [Next: revision 7](revision-7.md#user-content-reading-level-1)
 
