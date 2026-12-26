@@ -16,11 +16,11 @@
 
 | 레벨 | 읽는 목적 |
 | :---: | :--- |
-| **[LEVEL 1 - Beginner](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-1)** | 목적과 입력·출력을 쉬운 말로 이해하기 |
-| **[LEVEL 2 - Explorer](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-2)** | 주요 기능과 전체 처리 흐름 살펴보기 |
-| **[LEVEL 3 - Practitioner](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-3)** | 설정·실행 순서와 결과 확인하기 |
-| **[LEVEL 4 - Advanced](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-4)** | 구현 선택과 조건·한계 비교하기 |
-| **[LEVEL 5 - Expert](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-5)** | 세부 근거와 재현 조건 검토하기 |
+| **[레벨 1 · 입문](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-1)** | 목적과 입력·출력을 쉬운 말로 이해하기 |
+| **[레벨 2 · 초급](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-2)** | 주요 기능과 전체 처리 흐름 살펴보기 |
+| **[레벨 3 · 중급](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-3)** | 설정·실행 순서와 결과 확인하기 |
+| **[레벨 4 · 고급](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-4)** | 구현 선택과 조건·한계 비교하기 |
+| **[레벨 5 · 전문가](docs/2%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-5)** | 세부 근거와 재현 조건 검토하기 |
 
 </details>
 <!-- user-levels:end -->
