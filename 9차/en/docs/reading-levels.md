@@ -7,9 +7,9 @@
 
 [English overview](../README.md) · [한국어](../../docs/9차%20상세.md) · [All revisions](revisions.md)
 
-[LEVEL 1 - Beginner](#level-1) · [LEVEL 2 - Explorer](#level-2) · [LEVEL 3 - Practitioner](#level-3) · [LEVEL 4 - Advanced](#level-4) · [LEVEL 5 - Expert](#level-5)
+[LEVEL 1 - Beginner](#user-content-level-1) · [LEVEL 2 - Explorer](#user-content-level-2) · [LEVEL 3 - Practitioner](#user-content-level-3) · [LEVEL 4 - Advanced](#user-content-level-4) · [LEVEL 5 - Expert](#user-content-level-5)
 
-<a id="level-1"></a>
+<div id="level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -37,7 +37,7 @@ Saved weights are learned numbers, not every calculation held in memory.
 
 [한국어 · LEVEL 1](../../docs/읽기안내/레벨1.md) · [Project · same level](../../../docs/읽기안내/레벨1.md) · [Profile · same level](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨1.md) · [Full comparison](../../docs/9차%20전체%20비교.md)
 
-<a id="level-2"></a>
+<div id="level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -65,7 +65,7 @@ Revision 9 reads their state and forwards guarded control requests, so observati
 
 [한국어 · LEVEL 2](../../docs/읽기안내/레벨2.md) · [Project · same level](../../../docs/읽기안내/레벨2.md) · [Profile · same level](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md) · [Full comparison](../../docs/9차%20전체%20비교.md)
 
-<a id="level-3"></a>
+<div id="level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -91,7 +91,7 @@ Read confirmation dialogs. After a failed query, wait for fresh observations ins
 
 [한국어 · LEVEL 3](../../docs/읽기안내/레벨3.md) · [Project · same level](../../../docs/읽기안내/레벨3.md) · [Profile · same level](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨3.md) · [Full comparison](../../docs/9차%20전체%20비교.md)
 
-<a id="level-4"></a>
+<div id="level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -119,7 +119,7 @@ Controls bind requests to owned process identity; recovery.py is an isolated lib
 
 [한국어 · LEVEL 4](../../docs/읽기안내/레벨4.md) · [Project · same level](../../../docs/읽기안내/레벨4.md) · [Profile · same level](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨4.md) · [Full comparison](../../docs/9차%20전체%20비교.md)
 
-<a id="level-5"></a>
+<div id="level-5"></div>
 
 ## LEVEL 5 - Expert
 

@@ -2,7 +2,7 @@
 
 <!-- portfolio-doc-nav:start -->
 
-[프로젝트 개요](../../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=ETF-Project&view=doc&file=9%EC%B0%A8%2Fen%2FREADME.md)
+[View in portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en#project=ETF-Project&view=doc&file=9%EC%B0%A8%2Fen%2FREADME.md)
 
 [Overview](../../en/README.md) · [LEVEL 1](../../en/docs/levels/level1.md) · [LEVEL 2](../../en/docs/levels/level2.md) · [LEVEL 3](../../en/docs/levels/level3.md) · [LEVEL 4](../../en/docs/levels/level4.md) · [LEVEL 5](../../en/docs/levels/level5.md)
 
@@ -19,7 +19,7 @@ A current dashboard and guarded controls for the existing paper-trading engine.
 | **Revision 8** | Separate forward comparison | Fixed rules, same starting cash and holdings |
 | **Final launcher** | Opens the current dashboard | User STOP remains in force |
 
-[LEVEL 1 - Beginner](docs/reading-levels.md#level-1) · [LEVEL 2 - Explorer](docs/reading-levels.md#level-2) · [LEVEL 3 - Practitioner](docs/reading-levels.md#level-3) · [LEVEL 4 - Advanced](docs/reading-levels.md#level-4) · [LEVEL 5 - Expert](docs/reading-levels.md#level-5)
+[LEVEL 1 - Beginner](docs/reading-levels.md#user-content-level-1) · [LEVEL 2 - Explorer](docs/reading-levels.md#user-content-level-2) · [LEVEL 3 - Practitioner](docs/reading-levels.md#user-content-level-3) · [LEVEL 4 - Advanced](docs/reading-levels.md#user-content-level-4) · [LEVEL 5 - Expert](docs/reading-levels.md#user-content-level-5)
 
 ## What changed
 
