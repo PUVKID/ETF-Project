@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[LEVEL 1](docs/읽기안내/레벨1.md) · [LEVEL 2](docs/읽기안내/레벨2.md) · [LEVEL 3](docs/읽기안내/레벨3.md) · [LEVEL 4](docs/읽기안내/레벨4.md) · [LEVEL 5](docs/읽기안내/레벨5.md)
+[레벨 1 · 입문](docs/읽기안내/레벨1.md) · [레벨 2 · 초급](docs/읽기안내/레벨2.md) · [레벨 3 · 중급](docs/읽기안내/레벨3.md) · [레벨 4 · 고급](docs/읽기안내/레벨4.md) · [레벨 5 · 전문가](docs/읽기안내/레벨5.md)
 
 </div>
 
