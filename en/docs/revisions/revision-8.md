@@ -24,7 +24,7 @@ The prospective comparison tracks daily model updates, a change-threshold policy
 
 ## LEVEL 3 · Practitioner
 
-Compare the strategies using the same observations, costs and a five-basis-point adverse price assumption per side.
+Compare the paper strategies with the same observed quotes and fee calculation. The simulation applies an adverse price adjustment of five basis points (0.05%) on each side. The change-threshold candidate requires a rebalance of at least USD 25 and at least 5% of total account value.
 
 [Same level in Korean](../../../8%EC%B0%A8/docs/8%EC%B0%A8%20%EC%83%81%EC%84%B8.md#user-content-reading-level-3) · [Previous: revision 7](revision-7.md#user-content-reading-level-3) · [Next: revision 9](../../../9%EC%B0%A8/en/docs/reading-levels.md#user-content-level-3)
 
