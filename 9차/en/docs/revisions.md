@@ -18,4 +18,4 @@
 | **7** | Historical design | [Files](../../../7차/) · [Details, Korean](../../../7차/docs/차수설명.md) · [English reading guide](../../../en/docs/revisions/revision-7.md) · [Comparison, Korean](../../../7차/docs/7차%20전체%20비교.md) |
 | **8** | Separate forward comparison | [Files](../../../8차/) · [Details, Korean](../../../8차/docs/8차%20상세.md) · [English reading guide](../../../en/docs/revisions/revision-8.md) · [Comparison, Korean](../../../8차/docs/8차%20전체%20비교.md) |
 | **9** | Current dashboard and guarded controls | [Files](../../../9차/) · [Details, Korean](../../../9차/docs/9차%20상세.md) · [English reading guide](reading-levels.md) · [Comparison, Korean](../../docs/9차%20전체%20비교.md) |
-| **Final launcher** | Opens revision 9; does not clear STOP | [Usage, Korean](../../../최종/사용%20안내.md) · [Current comparison](../../docs/9차%20전체%20비교.md) |
+| **Final launcher** | Opens revision 9; does not clear STOP | [Usage, English](final-launcher.md) · [Usage, Korean](../../../최종/사용%20안내.md) · [Current comparison](../../docs/9차%20전체%20비교.md) · [Earlier assembly](../../../3차/docs/최종%20구성.md) · [Integrated comparison](../../docs/중앙통합비교.md) |
